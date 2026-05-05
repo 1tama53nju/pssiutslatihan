@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSSI — Belajar Interaktif</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #F5F3EE;
+  --white: #FFFFFF;
+  --ink: #1A1814;
+  --ink2: #4A4640;
+  --ink3: #9A948E;
+  --line: #E4E0D8;
+  --blue: #2563EB;
+  --blue-soft: #EEF3FF;
+  --orange: #EA580C;
+  --orange-soft: #FFF4EE;
+  --green: #16A34A;
+  --green-soft: #EDFAF3;
+  --red: #DC2626;
+  --red-soft: #FEF2F2;
+  --yellow: #CA8A04;
+  --yellow-soft: #FEFCE8;
+  --r: 16px;
+  --r-sm: 10px;
+  --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.06);
+  --shadow-lg: 0 4px 6px rgba(0,0,0,.05), 0 10px 40px rgba(0,0,0,.1);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ─── SIDEBAR LAYOUT ─── */
+.app { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 260px; flex-shrink: 0;
+  background: var(--white);
+  border-right: 1px solid var(--line);
+  display: flex; flex-direction: column;
+  position: fixed; top: 0; left: 0; bottom: 0;
+  z-index: 100; padding: 28px 20px;
+  transition: transform .3s;
+}
+
+.brand { padding: 0 8px 28px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.brand-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.35rem; font-weight: 700;
+  color: var(--ink); letter-spacing: -.3px;
+}
+.brand-title span { color: var(--blue); }
+.brand-sub { font-size: .72rem; color: var(--ink3); margin-top: 2px; font-weight: 500; }
+
+.nav-label { font-size: .65rem; font-weight: 700; letter-spacing: 1.2px; color: var(--ink3); text-transform: uppercase; padding: 0 8px; margin-bottom: 6px; }
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: var(--r-sm);
+  cursor: pointer; font-size: .875rem; font-weight: 600;
+  color: var(--ink2); transition: all .15s; margin-bottom: 2px;
+  border: 1px solid transparent;
+}
+.nav-item:hover { background: var(--bg); color: var(--ink); }
+.nav-item.active { background: var(--blue-soft); color: var(--blue); border-color: #DBEAFE; }
+.nav-item .icon { font-size: 1rem; width: 22px; text-align: center; }
+
+.sidebar-footer { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line); }
+.xp-box {
+  background: linear-gradient(135deg, var(--blue) 0%, #1D4ED8 100%);
+  border-radius: var(--r-sm); padding: 14px 16px; color: white;
+}
+.xp-label { font-size: .68rem; font-weight: 700; letter-spacing: .8px; opacity: .75; text-transform: uppercase; }
+.xp-val { font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 700; line-height: 1.1; }
+.xp-sub { font-size: .72rem; opacity: .7; margin-top: 2px; }
+
+/* ─── MAIN CONTENT ─── */
+.content { margin-left: 260px; flex: 1; padding: 40px 48px; max-width: 860px; }
+
+.page { display: none; animation: fadeUp .25s ease; }
+.page.active { display: block; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+/* ─── PAGE HEADER ─── */
+.page-header { margin-bottom: 32px; }
+.page-header h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 2rem; font-weight: 700;
+  color: var(--ink); letter-spacing: -.5px; line-height: 1.2;
+}
+.page-header h1 em { font-style: normal; color: var(--blue); }
+.page-header p { color: var(--ink3); font-size: .9rem; margin-top: 6px; }
+
+/* ─── HOME ─── */
+.home-hero {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 36px 40px;
+  display: flex; gap: 32px; align-items: center;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow);
+  position: relative; overflow: hidden;
+}
+.home-hero::before {
+  content: '';
+  position: absolute; right: -60px; top: -60px;
+  width: 240px; height: 240px;
+  background: radial-gradient(circle, #DBEAFE 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero-text { flex: 1; position: relative; z-index: 1; }
+.hero-text h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.7rem; font-weight: 700; line-height: 1.25;
+  color: var(--ink); letter-spacing: -.4px;
+}
+.hero-text h2 span { color: var(--blue); }
+.hero-text p { color: var(--ink2); font-size: .88rem; margin-top: 8px; line-height: 1.6; }
+.hero-actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+.btn {
+  padding: 10px 20px; border-radius: 10px; border: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .82rem; font-weight: 700; cursor: pointer;
+  transition: all .15s; display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-primary { background: var(--blue); color: white; }
+.btn-primary:hover { background: #1D4ED8; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37,99,235,.3); }
+.btn-ghost { background: var(--white); color: var(--ink2); border: 1px solid var(--line); }
+.btn-ghost:hover { border-color: var(--ink3); }
+.hero-illo { font-size: 5rem; position: relative; z-index: 1; }
+
+.progress-card {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: var(--r); padding: 20px 24px;
+  margin-bottom: 24px; box-shadow: var(--shadow);
+}
+.progress-card h3 { font-size: .8rem; font-weight: 700; color: var(--ink3); letter-spacing: .5px; text-transform: uppercase; margin-bottom: 14px; }
+.prog-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.prog-name { font-size: .82rem; font-weight: 600; color: var(--ink2); width: 120px; flex-shrink: 0; }
+.prog-track { flex: 1; height: 7px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 99px; transition: width .6s ease; background: var(--blue); }
+.prog-pct { font-size: .75rem; font-weight: 700; color: var(--ink3); width: 34px; text-align: right; }
+
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.topic-card {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: var(--r); padding: 20px;
+  cursor: pointer; transition: all .15s;
+  box-shadow: var(--shadow);
+}
+.topic-card:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.topic-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 99px;
+  font-size: .65rem; font-weight: 700; letter-spacing: .8px;
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.b1 { background: var(--blue-soft); color: var(--blue); }
+.b2 { background: var(--orange-soft); color: var(--orange); }
+.b3 { background: var(--green-soft); color: var(--green); }
+.b4 { background: var(--red-soft); color: var(--red); }
+.b5 { background: var(--yellow-soft); color: var(--yellow); }
+.topic-card h4 { font-size: .92rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.topic-card p { font-size: .78rem; color: var(--ink3); line-height: 1.6; }
+.topic-card .card-arrow { float: right; color: var(--blue); font-size: .8rem; margin-top: -2px; }
+
+/* ─── MATERI ─── */
+.acc-list { display: flex; flex-direction: column; gap: 10px; }
+.acc {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: var(--r); overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.acc-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 22px; cursor: pointer;
+  transition: background .15s;
+}
+.acc-head:hover { background: var(--bg); }
+.acc-head-left { display: flex; align-items: center; gap: 12px; }
+.acc-num {
+  width: 30px; height: 30px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .75rem; font-weight: 800; flex-shrink: 0;
+}
+.acc-head h3 { font-size: .92rem; font-weight: 700; color: var(--ink); }
+.acc-chevron { color: var(--ink3); transition: transform .3s; font-size: .8rem; }
+.acc-chevron.open { transform: rotate(180deg); }
+.acc-body { max-height: 0; overflow: hidden; transition: max-height .5s ease; }
+.acc-body.open { max-height: 9999px; }
+.acc-inner { padding: 0 22px 22px; border-top: 1px solid var(--line); }
+.acc-inner p, .acc-inner li { font-size: .85rem; color: var(--ink2); line-height: 1.8; }
+.acc-inner ul, .acc-inner ol { padding-left: 18px; }
+.acc-inner b, .acc-inner strong { color: var(--ink); font-weight: 700; }
+.acc-inner .sub-title {
+  font-size: .72rem; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+  color: var(--ink3); margin: 14px 0 6px;
+}
+.info-box {
+  background: var(--blue-soft); border-left: 3px solid var(--blue);
+  border-radius: 0 8px 8px 0; padding: 12px 16px; margin-top: 12px;
+  font-size: .82rem; color: var(--ink2); line-height: 1.7;
+}
+
+/* ─── FLASHCARD ─── */
+.fc-area { max-width: 560px; margin: 0 auto; }
+.fc-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.fc-counter-pill {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 99px; padding: 5px 14px;
+  font-size: .78rem; font-weight: 700; color: var(--ink2);
+}
+.fc-hint { font-size: .75rem; color: var(--ink3); }
+
+.fc-card {
+  perspective: 1000px; height: 240px; cursor: pointer;
+  margin-bottom: 20px;
+}
+.fc-inner {
+  width: 100%; height: 100%;
+  transform-style: preserve-3d; transition: transform .5s cubic-bezier(.4,0,.2,1);
+  position: relative;
+}
+.fc-inner.flipped { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute; inset: 0; backface-visibility: hidden;
+  border-radius: 20px; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; padding: 32px;
+  text-align: center;
+}
+.fc-front-face {
+  background: var(--blue);
+  box-shadow: 0 8px 32px rgba(37,99,235,.25);
+}
+.fc-front-face .fc-qlabel {
+  font-size: .65rem; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: rgba(255,255,255,.6); margin-bottom: 14px;
+}
+.fc-front-face .fc-qtext {
+  font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 600;
+  color: white; line-height: 1.45;
+}
+.fc-back-face {
+  background: var(--white); border: 1px solid var(--line);
+  transform: rotateY(180deg);
+  box-shadow: var(--shadow-lg);
+}
+.fc-back-face .fc-alabel {
+  font-size: .65rem; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--green); margin-bottom: 12px;
+}
+.fc-back-face .fc-atext {
+  font-size: .88rem; color: var(--ink2); line-height: 1.75;
+  white-space: pre-line;
+}
+
+.fc-nav { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.fc-nav-btn {
+  width: 42px; height: 42px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--white);
+  cursor: pointer; font-size: 1rem; transition: all .15s;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink2); box-shadow: var(--shadow);
+}
+.fc-nav-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+.fc-progress-dots { display: flex; gap: 4px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+.fc-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--line); transition: background .2s;
+}
+.fc-dot.visited { background: var(--blue); }
+.fc-dot.current { background: var(--orange); width: 18px; border-radius: 99px; }
+
+/* ─── QUIZ ─── */
+.quiz-area { max-width: 620px; }
+.quiz-topbar {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: var(--r); padding: 16px 20px;
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 24px; box-shadow: var(--shadow);
+}
+.quiz-num { font-size: .78rem; font-weight: 700; color: var(--ink3); white-space: nowrap; }
+.quiz-track { flex: 1; height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.quiz-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--blue), #60A5FA); transition: width .4s; }
+.quiz-xp { font-size: .82rem; font-weight: 800; color: var(--blue); white-space: nowrap; }
+
+.quiz-q-card {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 20px; padding: 28px 28px 24px;
+  margin-bottom: 16px; box-shadow: var(--shadow);
+}
+.quiz-q-num { font-size: .68rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink3); margin-bottom: 10px; }
+.quiz-q-text { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 600; color: var(--ink); line-height: 1.5; }
+
+.quiz-opts { display: grid; gap: 8px; }
+.quiz-opt {
+  background: var(--white); border: 1.5px solid var(--line);
+  border-radius: 12px; padding: 14px 18px;
+  text-align: left; cursor: pointer; font-size: .86rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--ink2); font-weight: 500;
+  transition: all .15s; display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.quiz-opt:hover:not([disabled]) { border-color: var(--blue); color: var(--ink); background: var(--blue-soft); }
+.quiz-opt-letter {
+  width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
+  background: var(--bg); border: 1.5px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .72rem; font-weight: 800; color: var(--ink3);
+  transition: all .15s;
+}
+.quiz-opt:hover:not([disabled]) .quiz-opt-letter { background: var(--blue); border-color: var(--blue); color: white; }
+.quiz-opt.correct { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+.quiz-opt.correct .quiz-opt-letter { background: var(--green); border-color: var(--green); color: white; }
+.quiz-opt.wrong { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+.quiz-opt.wrong .quiz-opt-letter { background: var(--red); border-color: var(--red); color: white; }
+
+.quiz-feedback {
+  border-radius: 12px; padding: 14px 18px;
+  font-size: .84rem; line-height: 1.65; display: none; margin-top: 4px;
+}
+.quiz-feedback.show { display: flex; gap: 10px; align-items: flex-start; }
+.quiz-feedback.ok { background: var(--green-soft); border: 1.5px solid #BBF7D0; color: #15803D; }
+.quiz-feedback.fail { background: var(--red-soft); border: 1.5px solid #FECACA; color: #B91C1C; }
+.qf-icon { font-size: 1rem; flex-shrink: 0; }
+
+.quiz-action { margin-top: 16px; }
+.btn-next {
+  background: var(--ink); color: white; border: none;
+  padding: 12px 24px; border-radius: 10px; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .86rem; font-weight: 700; cursor: pointer;
+  transition: all .15s; display: none; align-items: center; gap: 8px;
+}
+.btn-next.show { display: inline-flex; }
+.btn-next:hover { background: var(--blue); transform: translateY(-1px); }
+
+/* RESULT */
+.quiz-result {
+  display: none; text-align: center;
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 24px; padding: 48px 32px;
+  box-shadow: var(--shadow-lg);
+}
+.quiz-result.show { display: block; animation: fadeUp .3s ease; }
+.result-emoji { font-size: 3.5rem; margin-bottom: 16px; }
+.result-score {
+  font-family: 'Fraunces', serif; font-size: 3.5rem;
+  font-weight: 700; color: var(--blue); line-height: 1;
+}
+.result-label { font-size: .8rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink3); margin-bottom: 8px; }
+.result-msg { font-size: .9rem; color: var(--ink2); margin-top: 12px; line-height: 1.6; }
+.result-bar-wrap { background: var(--line); border-radius: 99px; height: 10px; margin: 20px 0; overflow: hidden; }
+.result-bar { height: 100%; background: linear-gradient(90deg, var(--blue), #60A5FA); border-radius: 99px; transition: width 1s ease; }
+
+/* ─── MATCH ─── */
+.match-area { max-width: 720px; }
+.match-board { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.match-col-title {
+  font-size: .7rem; font-weight: 700; letter-spacing: 1.2px;
+  text-transform: uppercase; color: var(--ink3); margin-bottom: 10px;
+  padding: 0 2px;
+}
+.match-chip {
+  background: var(--white); border: 1.5px solid var(--line);
+  border-radius: 10px; padding: 12px 16px;
+  font-size: .82rem; font-weight: 600; color: var(--ink2);
+  cursor: pointer; margin-bottom: 8px; transition: all .15s;
+  line-height: 1.4; box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.match-chip:hover { border-color: var(--blue); }
+.match-chip.selected { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+.match-chip.matched { border-color: var(--green); background: var(--green-soft); color: var(--green); pointer-events: none; }
+.match-chip.shake { animation: shake .4s ease; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+.match-stats { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.match-stat { font-size: .8rem; font-weight: 700; color: var(--ink3); }
+.match-stat span { color: var(--blue); }
+
+/* ─── VISUAL ─── */
+.visual-section { margin-bottom: 28px; }
+.visual-section h3 {
+  font-family: 'Fraunces', serif; font-size: 1.1rem;
+  font-weight: 700; color: var(--ink); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.ward-grid {
+  display: grid; grid-template-columns: 1fr 24px 1fr 24px 1fr;
+  gap: 0; align-items: start;
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 20px; padding: 28px; box-shadow: var(--shadow);
+}
+.ward-col-title { font-size: .65rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink3); margin-bottom: 12px; text-align: center; }
+.ward-pill {
+  border-radius: 10px; padding: 10px 14px;
+  font-size: .78rem; font-weight: 600; line-height: 1.4;
+  text-align: center; margin-bottom: 8px;
+}
+.ward-in { background: var(--blue-soft); color: var(--blue); border: 1px solid #BFDBFE; }
+.ward-proc { background: var(--orange-soft); color: var(--orange); border: 1px solid #FED7AA; }
+.ward-out { background: var(--green-soft); color: var(--green); border: 1px solid #BBF7D0; }
+.ward-final { background: linear-gradient(135deg, var(--blue), #1D4ED8); color: white; border: none; }
+.ward-arrow { display: flex; align-items: center; justify-content: center; padding-top: 48px; color: var(--ink3); font-size: 1rem; }
+
+.swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.swot-cell {
+  border-radius: var(--r); padding: 20px 22px;
+  border: 1.5px solid;
+}
+.swot-s { background: var(--blue-soft); border-color: #BFDBFE; }
+.swot-w { background: var(--red-soft); border-color: #FECACA; }
+.swot-o { background: var(--green-soft); border-color: #BBF7D0; }
+.swot-t { background: var(--yellow-soft); border-color: #FEF08A; }
+.swot-cell .sc-title { font-weight: 800; font-size: .88rem; margin-bottom: 8px; }
+.swot-s .sc-title { color: var(--blue); }
+.swot-w .sc-title { color: var(--red); }
+.swot-o .sc-title { color: var(--green); }
+.swot-t .sc-title { color: var(--yellow); }
+.swot-cell ul { font-size: .78rem; color: var(--ink2); padding-left: 14px; line-height: 1.9; }
+
+.porter-wrap {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 20px; padding: 28px; box-shadow: var(--shadow);
+}
+.porter-center-box {
+  background: var(--blue); color: white; border-radius: 14px;
+  padding: 18px 20px; text-align: center; margin: 10px 0;
+  font-weight: 700; font-size: .88rem; line-height: 1.4;
+}
+.porter-row { display: flex; gap: 10px; }
+.porter-side {
+  flex: 1; background: var(--bg); border: 1.5px solid var(--line);
+  border-radius: 12px; padding: 14px 12px; text-align: center;
+  font-size: .76rem; font-weight: 600; color: var(--ink2); line-height: 1.5;
+  transition: all .15s;
+}
+.porter-side:hover { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+.porter-num { font-size: 1.2rem; margin-bottom: 4px; }
+.porter-top, .porter-bot { display: flex; justify-content: center; }
+.porter-top .porter-side, .porter-bot .porter-side { max-width: 200px; }
+
+/* ─── PREDIKSI ─── */
+.pred-card {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 20px; padding: 0; margin-bottom: 20px;
+  box-shadow: var(--shadow); overflow: hidden;
+  transition: box-shadow .2s;
+}
+.pred-card:hover { box-shadow: var(--shadow-lg); }
+.pred-header {
+  padding: 20px 24px; display: flex; gap: 14px; align-items: flex-start;
+  cursor: pointer; user-select: none;
+}
+.pred-num {
+  min-width: 32px; height: 32px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif; font-size: .95rem; font-weight: 700;
+  flex-shrink: 0; color: white;
+}
+.pred-meta { flex: 1; }
+.pred-pertemuan {
+  font-size: .63rem; font-weight: 700; letter-spacing: 1.2px;
+  text-transform: uppercase; margin-bottom: 5px;
+}
+.pred-q {
+  font-family: 'Fraunces', serif; font-size: .98rem;
+  font-weight: 600; color: var(--ink); line-height: 1.5;
+}
+.pred-expand-icon { color: var(--ink3); font-size: .75rem; margin-top: 4px; transition: transform .3s; }
+.pred-expand-icon.open { transform: rotate(180deg); }
+
+.pred-body { border-top: 1px solid var(--line); padding: 20px 24px; display: none; }
+.pred-body.open { display: block; animation: fadeUp .2s ease; }
+
+.pred-answer-area {
+  width: 100%; min-height: 120px;
+  border: 1.5px solid var(--line); border-radius: 12px;
+  padding: 14px 16px; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .85rem; color: var(--ink2); resize: vertical;
+  background: var(--bg); transition: border-color .15s;
+  line-height: 1.7; margin-bottom: 12px;
+}
+.pred-answer-area:focus { outline: none; border-color: var(--blue); background: var(--white); }
+.pred-answer-area::placeholder { color: var(--ink3); }
+
+.pred-actions { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.pred-btn-check {
+  padding: 9px 18px; border-radius: 10px; border: none;
+  background: var(--blue); color: white; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .8rem; font-weight: 700; cursor: pointer; transition: all .15s;
+}
+.pred-btn-check:hover { background: #1D4ED8; }
+.pred-btn-model {
+  padding: 9px 18px; border-radius: 10px;
+  border: 1.5px solid var(--line); background: var(--white);
+  color: var(--ink2); font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .8rem; font-weight: 700; cursor: pointer; transition: all .15s;
+}
+.pred-btn-model:hover { border-color: var(--ink3); }
+.pred-btn-clear {
+  padding: 9px 14px; border-radius: 10px;
+  border: 1.5px solid var(--line); background: var(--white);
+  color: var(--ink3); font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .8rem; font-weight: 600; cursor: pointer; transition: all .15s;
+}
+.pred-btn-clear:hover { border-color: var(--red); color: var(--red); }
+
+.pred-feedback-box {
+  border-radius: 12px; padding: 14px 18px; margin-bottom: 14px;
+  font-size: .82rem; line-height: 1.7; display: none;
+}
+.pred-feedback-box.show { display: block; }
+.pred-feedback-box.good { background: var(--green-soft); border: 1.5px solid #BBF7D0; }
+.pred-feedback-box.medium { background: var(--yellow-soft); border: 1.5px solid #FEF08A; }
+.pred-feedback-box.low { background: var(--red-soft); border: 1.5px solid #FECACA; }
+.pred-score-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.pred-score-label { font-size: .72rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+.pred-score-bar { flex: 1; height: 8px; background: rgba(0,0,0,.08); border-radius: 99px; overflow: hidden; }
+.pred-score-fill { height: 100%; border-radius: 99px; transition: width .6s ease; }
+.pred-score-val { font-weight: 800; font-size: .85rem; min-width: 36px; text-align: right; }
+
+.pred-model-box {
+  background: var(--blue-soft); border: 1.5px solid #BFDBFE;
+  border-radius: 12px; padding: 16px 18px; display: none;
+}
+.pred-model-box.show { display: block; animation: fadeUp .2s ease; }
+.pred-model-title {
+  font-size: .68rem; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--blue); margin-bottom: 10px;
+  display: flex; align-items: center; gap: 6px;
+}
+.pred-model-text { font-size: .83rem; color: var(--ink2); line-height: 1.8; }
+.pred-model-text b { color: var(--ink); }
+.pred-model-text ul { padding-left: 16px; margin-top: 4px; }
+.pred-model-text li { margin-bottom: 2px; }
+
+.pred-tips {
+  background: var(--yellow-soft); border: 1.5px solid #FEF08A;
+  border-radius: 10px; padding: 10px 14px; margin-top: 10px;
+  font-size: .78rem; color: var(--ink2); line-height: 1.6;
+}
+.pred-tips b { color: var(--yellow); }
+
+.pred-summary {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 16px; padding: 20px 24px; margin-bottom: 24px;
+  display: flex; gap: 20px; align-items: center;
+  box-shadow: var(--shadow); flex-wrap: wrap;
+}
+.pred-summary-stat { text-align: center; }
+.pred-summary-stat .val { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 700; }
+.pred-summary-stat .lbl { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--ink3); margin-top: 2px; }
+.pred-divider { width: 1px; height: 40px; background: var(--line); }
+
+@media(max-width:600px){
+  .pred-summary { gap: 12px; }
+  .pred-divider { display: none; }
+}
+
+/* ─── MOBILE ─── */
+.mob-menu-btn {
+  display: none; position: fixed; top: 16px; left: 16px; z-index: 200;
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--white); border: 1px solid var(--line);
+  cursor: pointer; font-size: 1.1rem; align-items: center; justify-content: center;
+  box-shadow: var(--shadow);
+}
+.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.3); z-index: 99; }
+
+@media(max-width:768px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .content { margin-left: 0; padding: 24px 20px; padding-top: 72px; }
+  .mob-menu-btn { display: flex; }
+  .overlay.show { display: block; }
+  .home-hero { flex-direction: column; padding: 24px; }
+  .hero-illo { display: none; }
+  .ward-grid { grid-template-columns: 1fr; }
+  .ward-arrow { padding: 0; transform: rotate(90deg); height: 24px; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .match-board { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<button class="mob-menu-btn" onclick="toggleSidebar()">☰</button>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-title">PSSI <span>Arena</span></div>
+      <div class="brand-sub">Unigal · Semester 6 · 2026</div>
+    </div>
+
+    <div class="nav-label">Menu</div>
+    <div class="nav-item active" onclick="goTo('home',this)"><span class="icon">🏠</span> Beranda</div>
+    <div class="nav-item" onclick="goTo('materi',this)"><span class="icon">📖</span> Materi</div>
+    <div class="nav-item" onclick="goTo('flashcard',this)"><span class="icon">🃏</span> Flashcard</div>
+    <div class="nav-item" onclick="goTo('quiz',this)"><span class="icon">⚡</span> Quiz</div>
+    <div class="nav-item" onclick="goTo('match',this)"><span class="icon">🎯</span> Match Game</div>
+    <div class="nav-item" onclick="goTo('visual',this)"><span class="icon">🗺️</span> Visual</div>
+    <div class="nav-item" onclick="goTo('hafal',this)"><span class="icon">🧠</span> Hafal Cepat</div>
+    <div class="nav-item" onclick="goTo('prediksi',this)"><span class="icon">🔮</span> Prediksi UTS</div>
+
+    <div class="sidebar-footer">
+      <div class="xp-box">
+        <div class="xp-label">Total XP</div>
+        <div class="xp-val" id="xpVal">0</div>
+        <div class="xp-sub">Terus belajar, gas! 🔥</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- HOME -->
+    <div id="home" class="page active">
+      <div class="home-hero">
+        <div class="hero-text">
+          <h2>Siap UTS <span>PSSI</span> besok? 🎯</h2>
+          <p>Semua materi 5 pertemuan udah dirangkum — flashcard, quiz 30 soal, match game. Gas hafalin sekarang!</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="goTo('quiz',document.querySelectorAll('.nav-item')[3])">⚡ Mulai Quiz</button>
+            <button class="btn btn-ghost" onclick="goTo('materi',document.querySelectorAll('.nav-item')[1])">📖 Baca Materi</button>
+          </div>
+        </div>
+        <div class="hero-illo">🎓</div>
+      </div>
+
+      <div class="progress-card">
+        <h3>Progress Belajar</h3>
+        <div class="prog-row"><span class="prog-name">P1 · Pengantar</span><div class="prog-track"><div class="prog-fill" id="p1f" style="width:0%"></div></div><span class="prog-pct" id="p1p">0%</span></div>
+        <div class="prog-row"><span class="prog-name">P2 · Evolusi SI</span><div class="prog-track"><div class="prog-fill" id="p2f" style="width:0%;background:var(--orange)"></div></div><span class="prog-pct" id="p2p">0%</span></div>
+        <div class="prog-row"><span class="prog-name">P3 · Ward & Pep.</span><div class="prog-track"><div class="prog-fill" id="p3f" style="width:0%;background:var(--green)"></div></div><span class="prog-pct" id="p3p">0%</span></div>
+        <div class="prog-row"><span class="prog-name">P4 · CIO & SWOT</span><div class="prog-track"><div class="prog-fill" id="p4f" style="width:0%;background:var(--red)"></div></div><span class="prog-pct" id="p4p">0%</span></div>
+        <div class="prog-row"><span class="prog-name">P5 · Porter & PESTEL</span><div class="prog-track"><div class="prog-fill" id="p5f" style="width:0%;background:var(--yellow)"></div></div><span class="prog-pct" id="p5p">0%</span></div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="topic-card" onclick="goTo('materi',document.querySelectorAll('.nav-item')[1])">
+          <span class="topic-badge b1">Pertemuan 1</span>
+          <h4>Pengantar PSSI <span class="card-arrow">→</span></h4>
+          <p>Definisi Perencanaan, Strategi, SI, TI, PSSI — dasar wajib hafal!</p>
+        </div>
+        <div class="topic-card" onclick="goTo('materi',document.querySelectorAll('.nav-item')[1])">
+          <span class="topic-badge b2">Pertemuan 2</span>
+          <h4>Evolusi SI & Strategi <span class="card-arrow">→</span></h4>
+          <p>5 era evolusi SI, 4 phase strategic maturity, Resource-Based View</p>
+        </div>
+        <div class="topic-card" onclick="goTo('materi',document.querySelectorAll('.nav-item')[1])">
+          <span class="topic-badge b3">Pertemuan 3</span>
+          <h4>Framework Ward & Peppard <span class="card-arrow">→</span></h4>
+          <p>Input → Proses → Output. McFarlan's Grid, BSC, CSF</p>
+        </div>
+        <div class="topic-card" onclick="goTo('materi',document.querySelectorAll('.nav-item')[1])">
+          <span class="topic-badge b4">Pertemuan 4</span>
+          <h4>CIO & Analisis SWOT <span class="card-arrow">→</span></h4>
+          <p>7 tugas CIO, 4 strategi SWOT, SO/WO/ST/WT</p>
+        </div>
+        <div class="topic-card" onclick="goTo('materi',document.querySelectorAll('.nav-item')[1])">
+          <span class="topic-badge b5">Pertemuan 5</span>
+          <h4>Porter's 5 Forces & PESTEL <span class="card-arrow">→</span></h4>
+          <p>5 kekuatan Porter, PESTEL (P-E-S-T-E-L), studi kasus</p>
+        </div>
+        <div class="topic-card" style="border-color:var(--blue);background:var(--blue-soft)" onclick="goTo('flashcard',document.querySelectorAll('.nav-item')[2])">
+          <span class="topic-badge b1">25 Kartu</span>
+          <h4>🃏 Flashcard Mode <span class="card-arrow">→</span></h4>
+          <p>Hafal konsep penting dengan kartu bolak-balik interaktif</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MATERI -->
+    <div id="materi" class="page">
+      <div class="page-header">
+        <h1>📖 Ringkasan <em>Materi</em></h1>
+        <p>Klik topik untuk expand. Baca sebelum quiz biar nggak zonk!</p>
+      </div>
+      <div class="acc-list">
+
+        <div class="acc">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <div class="acc-head-left">
+              <div class="acc-num b1">P1</div>
+              <h3>Definisi Dasar & Pengantar PSSI</h3>
+            </div>
+            <span class="acc-chevron">▼</span>
+          </div>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <div class="sub-title">📌 Apa itu Perencanaan?</div>
+              <p>Tindakan untuk <b>mengantisipasi yang akan datang</b>. Perencanaan SI/TI dirancang untuk menangkal kemungkinan SI/TI yang akan diimplementasikan secara bertahap.</p>
+              <p style="margin-top:8px"><b>3 Level Perencanaan:</b></p>
+              <ul>
+                <li>📅 <b>Jangka Panjang</b> — 5–10 tahun (Strategis)</li>
+                <li>📆 <b>Jangka Menengah</b> — 2–5 tahun (Taktis)</li>
+                <li>📋 <b>Jangka Pendek</b> — kurang dari 2 tahun (Operasional)</li>
+              </ul>
+              <div class="info-box">💡 "Suatu rencana yang menyeluruh tidak menjamin sukses, tapi KETIADAAN rencana hampir dipastikan ke arah kegagalan!"</div>
+
+              <div class="sub-title" style="margin-top:16px">📌 Apa itu Strategi? (Hartono, 2006)</div>
+              <p>Serangkaian kegiatan kompetitif dan pendekatan-pendekatan bisnis yang diterapkan manajemen dalam menjalankan kegiatan operasional organisasi.</p>
+              <p style="margin-top:6px">Strategi organisasi = <b>"rencana permainan" (game plan)</b> untuk memenangkan kepuasan pelanggan dan meningkatkan kinerja bisnis.</p>
+
+              <div class="sub-title" style="margin-top:16px">📌 Manajemen Strategis (Dess & Lumpkin, 2003)</div>
+              <p>Aktivitas yang terdiri dari <b>menganalisis, keputusan, dan tindakan</b> suatu organisasi untuk menciptakan, melakukan dan memelihara keuntungan-keuntungan kompetitif.</p>
+              <p style="margin-top:8px"><b>8 Proses Manajemen Strategis:</b></p>
+              <ol>
+                <li>Analisis lingkungan luar (eksternal)</li>
+                <li>Analisis situasi internal organisasi</li>
+                <li>Analisis keunggulan kompetitif</li>
+                <li>Membentuk visi strategis dan misi bisnis</li>
+                <li>Menentukan tujuan-tujuan</li>
+                <li>Merancang strategi untuk mencapai tujuan</li>
+                <li>Mengimplementasikan dan mengeksekusi strategi</li>
+                <li>Mengevaluasi kinerja dan melakukan perbaikan koreksi</li>
+              </ol>
+
+              <div class="sub-title" style="margin-top:16px">📌 Sistem Informasi — Definisi Para Ahli</div>
+              <ul>
+                <li><b>Alter (1992):</b> Kombinasi prosedur kerja, informasi, orang, dan TI yang diorganisasikan untuk mencapai tujuan organisasi</li>
+                <li><b>Bodnar & Hopwood (1993):</b> Kumpulan HW & SW yang mentransformasikan data menjadi informasi berguna</li>
+                <li><b>Hall (2001):</b> Rangkaian prosedur formal di mana data dikelompokkan, diproses menjadi informasi, dan didistribusikan kepada pemakai</li>
+                <li><b>Wilkinson (1992):</b> Kerangka kerja yang mengkoordinasikan sumber daya untuk mengubah input menjadi informasi guna mencapai sasaran perusahaan</li>
+              </ul>
+
+              <div class="sub-title" style="margin-top:16px">📌 Teknologi Informasi (TI)</div>
+              <ul>
+                <li>Teknologi yang <b>mendukung SI</b> dalam melakukan tugas-tugas tertentu</li>
+                <li>Terdiri dari artifak untuk pengumpulan, penyimpanan, penyebaran dan manipulasi data</li>
+                <li>Platform komputasi yang menghubungkan karyawan, pelanggan, dan pemasok ke lingkungan digital</li>
+              </ul>
+
+              <div class="sub-title" style="margin-top:16px">📌 Definisi PSSI</div>
+              <ul>
+                <li><b>Lederer & Gardiner (1992):</b> Proses mengidentifikasi portofolio aplikasi berbasis komputer yang membantu organisasi menjalankan perencanaan bisnis dan mewujudkan tujuan bisnisnya</li>
+                <li><b>Fidler & Rogerson (1996):</b> Sarana mengidentifikasi sistem aplikasi yang mendukung strategi organisasi + framework bagi implementasi sistem yang efektif</li>
+              </ul>
+
+              <div class="sub-title" style="margin-top:16px">📌 Tujuan PSSI</div>
+              <ul>
+                <li>Meningkatkan keuntungan & daya saing perusahaan</li>
+                <li>Menggali peluang-peluang bisnis baru yang menguntungkan</li>
+                <li>Mendukung pencapaian visi dan misi organisasi</li>
+                <li>Meningkatkan efisiensi dan efektivitas operasional</li>
+                <li>Mengoptimalkan pemanfaatan sumber daya</li>
+                <li>Mengantisipasi perubahan teknologi dan bisnis</li>
+                <li>Meminimalisir risiko kegagalan proyek SI</li>
+              </ul>
+
+              <div class="sub-title" style="margin-top:16px">📌 Kenapa PSSI Diperlukan?</div>
+              <ul>
+                <li>Peluang bisnis yang terlewatkan</li>
+                <li>Sistem & investasi TI tidak mendukung tujuan bisnis</li>
+                <li>Kurangnya integrasi sistem</li>
+                <li>Tidak ada prioritas SI/TI yang jelas</li>
+                <li>Strategi TI tidak koheren</li>
+                <li>Kurangnya pemahaman antar pengguna, manajemen senior, spesialis SI/TI</li>
+              </ul>
+
+              <div class="sub-title" style="margin-top:16px">📌 Proses PSSI — 4 Tahap Lengkap</div>
+
+              <div style="background:var(--blue-soft);border:1.5px solid #BFDBFE;border-radius:12px;padding:16px;margin-bottom:10px">
+                <p style="font-weight:800;color:var(--blue);margin-bottom:6px">① MENILAI (Assess)</p>
+                <ul>
+                  <li>a. Perspektif (cara pandang)</li>
+                  <li>b. Peluang yang ada</li>
+                  <li>c. Ancaman eksternal dan internal</li>
+                  <li>d. Kekuatan dan Kelemahan → <b>Analisis SWOT</b></li>
+                </ul>
+              </div>
+
+              <div style="background:var(--orange-soft);border:1.5px solid #FED7AA;border-radius:12px;padding:16px;margin-bottom:10px">
+                <p style="font-weight:800;color:var(--orange);margin-bottom:6px">② MERANCANG (Design)</p>
+                <ul>
+                  <li>a. Misi — "siapa kita dan apa yang kita lakukan"</li>
+                  <li>b. Visi — "ke mana kita akan pergi"</li>
+                  <li>Perspektif Visi: Finance · Customer · Operational · People</li>
+                </ul>
+              </div>
+
+              <div style="background:var(--green-soft);border:1.5px solid #BBF7D0;border-radius:12px;padding:16px;margin-bottom:10px">
+                <p style="font-weight:800;color:var(--green);margin-bottom:6px">③ MEMBANGUN GOALS — harus SMART</p>
+                <ul>
+                  <li><b>S</b> — Spesifik</li>
+                  <li><b>M</b> — Measurable (Terukur)</li>
+                  <li><b>A</b> — dapat diCApai</li>
+                  <li><b>R</b> — Realistis</li>
+                  <li><b>T</b> — Terikat waktu</li>
+                </ul>
+              </div>
+
+              <div style="background:var(--yellow-soft);border:1.5px solid #FEF08A;border-radius:12px;padding:16px;margin-bottom:10px">
+                <p style="font-weight:800;color:var(--yellow);margin-bottom:6px">④ MENGELOLA (Manage)</p>
+                <ul>
+                  <li><b>People</b> — Setiap orang harus punya rencana pribadi yang bertanggung jawab</li>
+                  <li><b>Sistem</b> — Ini yang paling penting!</li>
+                  <li><b>Proses</b> — Review kinerja secara bulanan</li>
+                </ul>
+              </div>
+
+              <div class="sub-title" style="margin-top:16px">📌 Manfaat PSSI</div>
+              <ul>
+                <li>Mengidentifikasi aplikasi yang paling diperlukan untuk diinvestasi</li>
+                <li>Membantu organisasi menggunakan SI/TI untuk menjalankan strategi bisnis yang ada</li>
+                <li>Membantu organisasi mendefinisikan strategi bisnis yang baru</li>
+              </ul>
+              <div class="info-box" style="margin-top:12px">🎯 <b>Kebutuhan PSSI:</b> Memahami sifat organisasi · Memahami TI · Memahami kebutuhan informasi · Memahami orang-orangnya · Memahami lingkungan (peraturan, pasar, teknologi, media).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <div class="acc-head-left">
+              <div class="acc-num b2">P2</div>
+              <h3>Evolusi SI & Perencanaan Strategi</h3>
+            </div>
+            <span class="acc-chevron">▼</span>
+          </div>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <div class="sub-title">5 Era Evolusi SI</div>
+              <ul>
+                <li><b>Era Manual (Pra-1950)</b> — Pencatatan manual, lambat, rentan error</li>
+                <li><b>Era EDP (1950-1970)</b> — Otomatisasi administratif, komputer mainframe</li>
+                <li><b>Era SIM (1970-1980)</b> — Laporan berkala untuk manajer, minikomputer</li>
+                <li><b>Era DSS/EIS (1980-1990)</b> — Analisis ad-hoc, munculnya PC & database relasional</li>
+                <li><b>Era Internet/ERP (1990-2000)</b> — Integrasi bisnis, ERP, CRM, World Wide Web</li>
+                <li><b>Era Digital (2010-sekarang)</b> — SI = INTI strategi bisnis: Cloud, Big Data, AI, IoT, Blockchain</li>
+              </ul>
+              <div class="sub-title">4 Phase Strategic Management Maturity (1980)</div>
+              <ul>
+                <li><b>Phase 1 — Meet Budget:</b> Fokus keuangan & anggaran tahunan</li>
+                <li><b>Phase 2 — Predict Future:</b> Forecast 5 tahun, riset ekonomi</li>
+                <li><b>Phase 3 — Think Strategically:</b> Analisis kompetitor (competitor oriented)</li>
+                <li><b>Phase 4 — Create Future:</b> Inovasi, ciptakan pasar sendiri (innovation oriented)</li>
+              </ul>
+              <div class="sub-title">Peran SI dalam Bisnis</div>
+              <ul>
+                <li>Menunjang kegiatan bisnis operasional</li>
+                <li>Menunjang pengambilan keputusan manajerial</li>
+                <li>Menunjang keunggulan strategis kompetitif</li>
+              </ul>
+              <div class="info-box">💡 Visi Strategis = "ke mana kita akan pergi" (masa depan). Misi = "siapa kita & apa yang kita lakukan" (saat ini).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <div class="acc-head-left">
+              <div class="acc-num b3">P3</div>
+              <h3>Framework Ward & Peppard</h3>
+            </div>
+            <span class="acc-chevron">▼</span>
+          </div>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <div class="sub-title">INPUT (4 elemen)</div>
+              <ul>
+                <li><b>Internal Business Environment</b> → Stakeholder & Pressure Group, Internal Value Chain Analysis, Strengths & Weaknesses</li>
+                <li><b>External Business Environment</b> → Porter's Five Forces, PESTEL Analysis, Opportunities & Threats</li>
+                <li><b>Internal IS/IT Environment</b> → Software, Hardware, Brainware, Network & Communication, Procedure</li>
+                <li><b>External IS/IT Environment</b> → IT/IS Trend & Issues, teknologi kompetitor</li>
+              </ul>
+              <div class="sub-title">PROSES</div>
+              <p>IS/IT Strategy Process menggunakan tools: <b>BSC</b> (Balanced Scorecard), <b>CSF</b> (Critical Success Factors), <b>SWOT</b></p>
+              <div class="sub-title">OUTPUT (3 strategi → 1 portfolio)</div>
+              <ul>
+                <li>Business IS Strategies</li>
+                <li>IS/IT Management Strategy</li>
+                <li>IT Strategy</li>
+                <li>→ Menghasilkan <b>Future Application Portfolio</b> (roadmap)</li>
+              </ul>
+              <div class="info-box">🗂️ <b>McFarlan's Strategic Grid</b> = tools untuk Current Application Portfolio — mengklasifikasikan aplikasi yang sudah ada saat ini berdasarkan dampak strategis dan operasional.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <div class="acc-head-left">
+              <div class="acc-num b4">P4</div>
+              <h3>CIO & Analisis SWOT</h3>
+            </div>
+            <span class="acc-chevron">▼</span>
+          </div>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <div class="sub-title">7 Tugas CIO</div>
+              <ol>
+                <li>Menyusun Strategi IT Jangka Panjang (roadmap digital)</li>
+                <li>Mengawasi Implementasi Teknologi</li>
+                <li>Mengelola Anggaran Teknologi (ROI optimal)</li>
+                <li>Meningkatkan Keamanan Data & Sistem</li>
+                <li>Memimpin Tim IT & Kolaborasi Lintas Departemen</li>
+                <li>Mengadopsi Inovasi Digital (AI, Big Data, IoT)</li>
+                <li>Mengukur Kinerja Teknologi (KPI)</li>
+              </ol>
+              <div class="sub-title">Analisis SWOT</div>
+              <ul>
+                <li><b>S & W</b> = Faktor INTERNAL | <b>O & T</b> = Faktor EKSTERNAL</li>
+                <li><b>SO:</b> Gunakan Kekuatan → Manfaatkan Peluang (Agresif/Perluasan)</li>
+                <li><b>WO:</b> Atasi Kelemahan → Manfaatkan Peluang (Turn-around)</li>
+                <li><b>ST:</b> Gunakan Kekuatan → Hindari Ancaman (Diversifikasi)</li>
+                <li><b>WT:</b> Minimalkan Kelemahan → Hindari Ancaman (Defensif)</li>
+              </ul>
+              <div class="info-box">📊 Ketika <b>S > W & O > T</b> → Strategi Perluasan. Ketika <b>S &lt; W & O &lt; T</b> → Konsolidasi.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <div class="acc-head-left">
+              <div class="acc-num b5">P5</div>
+              <h3>Porter's Five Forces & PESTEL</h3>
+            </div>
+            <span class="acc-chevron">▼</span>
+          </div>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <div class="sub-title">Porter's Five Forces (Michael E. Porter)</div>
+              <ul>
+                <li><b>1. Threat of New Entrants</b> — Hambatan pendatang baru (modal, paten, loyalitas pelanggan, skala ekonomi)</li>
+                <li><b>2. Bargaining Power of Suppliers</b> — Semakin sedikit pemasok alternatif = daya tawar pemasok makin tinggi</li>
+                <li><b>3. Bargaining Power of Buyers</b> — Tinggi ketika banyak produk pengganti & stok banyak tapi pembeli sedikit</li>
+                <li><b>4. Threat of Substitutes</b> — Ancaman produk pengganti lebih murah/kualitas lebih baik</li>
+                <li><b>5. Rivalry Among Competitors</b> — Persaingan semakin ketat = profit menurun</li>
+              </ul>
+              <div class="sub-title">Analisis PESTEL</div>
+              <ul>
+                <li><b>P</b> = Politik (kebijakan pemerintah, regulasi)</li>
+                <li><b>E</b> = Ekonomi (suku bunga, tenaga kerja, investasi)</li>
+                <li><b>S</b> = Sosial Budaya (demografi, gaya hidup, pendidikan)</li>
+                <li><b>T</b> = Teknologi (tren teknologi, dampak internet)</li>
+                <li><b>E</b> = Environment/Lingkungan (iklim, keberlanjutan)</li>
+                <li><b>L</b> = Legal/Hukum (UU cipta kerja, paten, perlindungan konsumen)</li>
+              </ul>
+              <div class="info-box">🎯 PESTEL = analisis makro-lingkungan EKSTERNAL. Digunakan bersama Porter's Five Forces untuk melengkapi External Business Environment dalam Ward & Peppard.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FLASHCARD -->
+    <div id="flashcard" class="page">
+      <div class="page-header">
+        <h1>🃏 <em>Flashcard</em></h1>
+        <p>Klik kartu untuk balik. Hafalin satu-satu sampai bisa!</p>
+      </div>
+      <div class="fc-area">
+        <div class="fc-meta">
+          <div class="fc-counter-pill" id="fcCount">1 / 25</div>
+          <div class="fc-hint">👆 klik kartu untuk balik</div>
+        </div>
+        <div class="fc-card" onclick="flipFC()">
+          <div class="fc-inner" id="fcInner">
+            <div class="fc-face fc-front-face">
+              <div class="fc-qlabel">Pertanyaan</div>
+              <div class="fc-qtext" id="fcQ"></div>
+            </div>
+            <div class="fc-face fc-back-face">
+              <div class="fc-alabel">✓ Jawaban</div>
+              <div class="fc-atext" id="fcA"></div>
+            </div>
+          </div>
+        </div>
+        <div class="fc-nav">
+          <button class="fc-nav-btn" onclick="fcGo(-1)">←</button>
+          <button class="fc-nav-btn" onclick="fcGo(1)">→</button>
+        </div>
+        <div class="fc-progress-dots" id="fcDots"></div>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="quiz" class="page">
+      <div class="page-header">
+        <h1>⚡ <em>Quiz</em> PSSI</h1>
+        <p>30 soal diacak dari semua pertemuan. +10 XP tiap jawaban benar!</p>
+      </div>
+      <div class="quiz-area">
+        <div id="quizGame">
+          <div class="quiz-topbar">
+            <span class="quiz-num" id="qLabel">Soal 1 / 30</span>
+            <div class="quiz-track"><div class="quiz-fill" id="qFill" style="width:3%"></div></div>
+            <span class="quiz-xp" id="qXP">0 XP</span>
+          </div>
+          <div class="quiz-q-card">
+            <div class="quiz-q-num" id="qTag">Soal #1</div>
+            <div class="quiz-q-text" id="qText"></div>
+          </div>
+          <div class="quiz-opts" id="qOpts"></div>
+          <div class="quiz-feedback" id="qFb"></div>
+          <div class="quiz-action">
+            <button class="btn-next" id="qNext" onclick="nextQ()">Lanjut →</button>
+          </div>
+        </div>
+        <div class="quiz-result" id="qResult">
+          <div class="result-emoji" id="rEmoji"></div>
+          <div class="result-label">Skor Kamu</div>
+          <div class="result-score" id="rScore"></div>
+          <div class="result-bar-wrap"><div class="result-bar" id="rBar" style="width:0%"></div></div>
+          <div class="result-msg" id="rMsg"></div>
+          <div style="margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="restartQ()">🔄 Ulangi Quiz</button>
+            <button class="btn btn-ghost" onclick="goTo('materi',document.querySelectorAll('.nav-item')[1])">📖 Review Materi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MATCH -->
+    <div id="match" class="page">
+      <div class="page-header">
+        <h1>🎯 <em>Match</em> Game</h1>
+        <p>Pasangkan konsep dengan definisi yang tepat!</p>
+      </div>
+      <div class="match-area">
+        <div class="match-stats">
+          <span class="match-stat">Matched: <span id="mMatched">0</span> / 8</span>
+          <button class="btn btn-ghost" onclick="initMatch()" style="font-size:.8rem;padding:8px 14px">🔄 Reset</button>
+        </div>
+        <div class="match-board">
+          <div><div class="match-col-title">Konsep</div><div id="mLeft"></div></div>
+          <div><div class="match-col-title">Definisi</div><div id="mRight"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISUAL -->
+    <div id="visual" class="page">
+      <div class="page-header">
+        <h1>🗺️ <em>Visual</em> Framework</h1>
+        <p>Diagram interaktif untuk hafal struktur framework</p>
+      </div>
+
+      <div class="visual-section">
+        <h3>⚙️ Framework Ward &amp; Peppard</h3>
+        <div class="ward-grid">
+          <div>
+            <div class="ward-col-title">Input</div>
+            <div class="ward-pill ward-in">Internal Business Env<br><small style="opacity:.7">Stakeholder · Value Chain · S&W</small></div>
+            <div class="ward-pill ward-in">External Business Env<br><small style="opacity:.7">Porter · PESTEL · O&T</small></div>
+            <div class="ward-pill ward-in">Internal IS/IT Env<br><small style="opacity:.7">SW · HW · Brainware · Network</small></div>
+            <div class="ward-pill ward-in">External IS/IT Env<br><small style="opacity:.7">IT Trend · Competitor IS/IT</small></div>
+          </div>
+          <div class="ward-arrow">→</div>
+          <div>
+            <div class="ward-col-title">Proses</div>
+            <div class="ward-pill ward-proc" style="margin-bottom:10px">IS/IT Strategy Process</div>
+            <div class="ward-pill ward-proc" style="font-size:.72rem;margin-bottom:6px">BSC (Balanced Scorecard)</div>
+            <div class="ward-pill ward-proc" style="font-size:.72rem;margin-bottom:6px">CSF (Critical Success Factors)</div>
+            <div class="ward-pill ward-proc" style="font-size:.72rem">SWOT Analysis</div>
+          </div>
+          <div class="ward-arrow">→</div>
+          <div>
+            <div class="ward-col-title">Output</div>
+            <div class="ward-pill ward-out">Business IS Strategies</div>
+            <div class="ward-pill ward-out">IS/IT Management Strategy</div>
+            <div class="ward-pill ward-out">IT Strategy</div>
+            <div class="ward-pill ward-final">🎯 Future Application Portfolio</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="visual-section">
+        <h3>🔀 Matriks 4 Strategi SWOT</h3>
+        <div class="swot-grid">
+          <div class="swot-cell swot-s">
+            <div class="sc-title">SO — Perluasan</div>
+            <ul><li>Gunakan <b>Kekuatan</b></li><li>Manfaatkan <b>Peluang</b></li><li>Strategi Agresif</li></ul>
+          </div>
+          <div class="swot-cell swot-w">
+            <div class="sc-title">WO — Turn-around</div>
+            <ul><li>Atasi <b>Kelemahan</b></li><li>Manfaatkan <b>Peluang</b></li><li>Perbaiki dulu, lalu ekspansi</li></ul>
+          </div>
+          <div class="swot-cell swot-o">
+            <div class="sc-title">ST — Diversifikasi</div>
+            <ul><li>Gunakan <b>Kekuatan</b></li><li>Hindari <b>Ancaman</b></li><li>Pakai keunggulan untuk bertahan</li></ul>
+          </div>
+          <div class="swot-cell swot-t">
+            <div class="sc-title">WT — Defensif/Konsolidasi</div>
+            <ul><li>Minimalkan <b>Kelemahan</b></li><li>Hindari <b>Ancaman</b></li><li>S &lt; W dan O &lt; T</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="visual-section">
+        <h3>⚔️ Porter's Five Forces</h3>
+        <div class="porter-wrap">
+          <div class="porter-top">
+            <div class="porter-side"><div class="porter-num">⬆️</div>Threat of New Entrants<br><small style="color:var(--ink3)">Hambatan Pendatang Baru</small></div>
+          </div>
+          <div class="porter-row" style="margin:10px 0;align-items:center">
+            <div class="porter-side"><div class="porter-num">⬅️</div>Bargaining Power of Suppliers<br><small style="color:var(--ink3)">Daya Tawar Pemasok</small></div>
+            <div style="flex:0 0 10px"></div>
+            <div class="porter-center-box" style="flex:1.2">🏭 Rivalry Among<br>Existing Competitors<br><small style="opacity:.75">Persaingan Industri</small></div>
+            <div style="flex:0 0 10px"></div>
+            <div class="porter-side"><div class="porter-num">➡️</div>Bargaining Power of Buyers<br><small style="color:var(--ink3)">Daya Tawar Pembeli</small></div>
+          </div>
+          <div class="porter-bot">
+            <div class="porter-side"><div class="porter-num">⬇️</div>Threat of Substitutes<br><small style="color:var(--ink3)">Ancaman Produk Pengganti</small></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- HAFAL CEPAT -->
+    <div id="hafal" class="page">
+      <div class="page-header">
+        <h1>🧠 Hafal <em>Cepat</em></h1>
+        <p>Mnemonik, akronim, dan cerita lucu buat bantu ngafalin. Dijamin nempel! 🔥</p>
+      </div>
+
+      <!-- MNEMONIK CARDS -->
+      <div style="display:grid;gap:16px">
+
+        <!-- PSSI -->
+        <div style="background:var(--white);border:1.5px solid #BFDBFE;border-radius:20px;padding:24px;box-shadow:var(--shadow)">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <span style="font-size:1.5rem">🎯</span>
+            <div>
+              <div style="font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--blue)">Mnemonik #1</div>
+              <div style="font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:var(--ink)">Hafal Proses PSSI: A-D-G-M</div>
+            </div>
+          </div>
+          <div style="background:var(--blue-soft);border-radius:12px;padding:16px;font-family:'Fraunces',serif;font-size:1.15rem;font-weight:700;color:var(--blue);text-align:center;letter-spacing:2px;margin-bottom:12px">
+            "ADA DI GAME MODE"
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;text-align:center">
+            <div style="background:var(--bg);border-radius:10px;padding:10px 6px"><div style="font-size:1.3rem;font-weight:800;color:var(--blue)">A</div><div style="font-size:.72rem;color:var(--ink2);font-weight:600">Assess<br><span style="color:var(--ink3)">Menilai</span></div></div>
+            <div style="background:var(--bg);border-radius:10px;padding:10px 6px"><div style="font-size:1.3rem;font-weight:800;color:var(--orange)">D</div><div style="font-size:.72rem;color:var(--ink2);font-weight:600">Design<br><span style="color:var(--ink3)">Merancang</span></div></div>
+            <div style="background:var(--bg);border-radius:10px;padding:10px 6px"><div style="font-size:1.3rem;font-weight:800;color:var(--green)">G</div><div style="font-size:.72rem;color:var(--ink2);font-weight:600">Goals<br><span style="color:var(--ink3)">Membangun</span></div></div>
+            <div style="background:var(--bg);border-radius:10px;padding:10px 6px"><div style="font-size:1.3rem;font-weight:800;color:var(--yellow)">M</div><div style="font-size:.72rem;color:var(--ink2);font-weight:600">Manage<br><span style="color:var(--ink3)">Mengelola</span></div></div>
+          </div>
+          <div style="margin-top:12px;font-size:.78rem;color:var(--ink3);text-align:center">Bayangin lo lagi main game: <b>Ada Di Game Mode</b> → Assess, Design, Goals, Manage! 🎮</div>
+        </div>
+
+        <!-- SMART -->
+        <div style="background:var(--white);border:1.5px solid #BBF7D0;border-radius:20px;padding:24px;box-shadow:var(--shadow)">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <span style="font-size:1.5rem">💡</span>
+            <div>
+              <div style="font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--green)">Mnemonik #2</div>
+              <div style="font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:var(--ink)">Hafal SMART Goals</div>
+            </div>
+          </div>
+          <div style="background:var(--green-soft);border-radius:12px;padding:14px 18px;margin-bottom:12px">
+            <p style="font-size:.85rem;color:var(--ink2);font-style:italic;text-align:center">"<b>S</b>aya <b>M</b>au <b>A</b>mbisius <b>R</b>aih <b>T</b>arget!"</p>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center">
+            <div style="background:var(--bg);border-radius:8px;padding:8px 4px"><div style="font-size:1.2rem;font-weight:800;color:var(--green)">S</div><div style="font-size:.68rem;color:var(--ink2)">Spesifik</div></div>
+            <div style="background:var(--bg);border-radius:8px;padding:8px 4px"><div style="font-size:1.2rem;font-weight:800;color:var(--green)">M</div><div style="font-size:.68rem;color:var(--ink2)">Measurable</div></div>
+            <div style="background:var(--bg);border-radius:8px;padding:8px 4px"><div style="font-size:1.2rem;font-weight:800;color:var(--green)">A</div><div style="font-size:.68rem;color:var(--ink2)">Achievable</div></div>
+            <div style="background:var(--bg);border-radius:8px;padding:8px 4px"><div style="font-size:1.2rem;font-weight:800;color:var(--green)">R</div><div style="font-size:.68rem;color:var(--ink2)">Realistis</div></div>
+            <div style="background:var(--bg);border-radius:8px;padding:8px 4px"><div style="font-size:1.2rem;font-weight:800;color:var(--green)">T</div><div style="font-size:.68rem;color:var(--ink2)">Time-bound</div></div>
+          </div>
+        </div>
+
+        <!-- PESTEL -->
+        <div style="background:var(--white);border:1.5px solid #FED7AA;border-radius:20px;padding:24px;box-shadow:var(--shadow)">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <span style="font-size:1.5rem">🌍</span>
+            <div>
+              <div style="font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--orange)">Mnemonik #3</div>
+              <div style="font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:var(--ink)">Hafal PESTEL</div>
+            </div>
+          </div>
+          <div style="background:var(--orange-soft);border-radius:12px;padding:14px 18px;margin-bottom:12px;text-align:center">
+            <p style="font-size:.9rem;color:var(--orange);font-weight:700;font-style:italic">"Pak Eko Suka Tidur Eh Lama"</p>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;text-align:center">
+            <div style="background:var(--bg);border-radius:8px;padding:8px 4px"><div style="font-size:1.1rem;font-weight:800;color:var(--orange)">P</div><div style="font-size:.62rem;color:var(--ink2)">Politik</div></div>
+            <div style="background:var(--bg);border-radius:8px;padding:8px 4px"><div style="font-size:1.1rem;font-weight:800;color:var(--orange)">E</div><div style="font-size:.62rem;color:var(--ink2)">Ekonomi</div></div>
+            <div style="background:var(--bg);border-radius:8px;padding:8px 4px"><div style="font-size:1.1rem;font-weight:800;color:var(--orange)">S</div><div style="font-size:.62rem;color:var(--ink2)">Sosial</div></div>
+            <div style="background:var(--bg);border-radius:8px;padding:8px 4px"><div style="font-size:1.1rem;font-weight:800;color:var(--orange)">T</div><div style="font-size:.62rem;color:var(--ink2)">Teknologi</div></div>
+            <div style="background:var(--bg);border-radius:8px;padding:8px 4px"><div style="font-size:1.1rem;font-weight:800;color:var(--orange)">E</div><div style="font-size:.62rem;color:var(--ink2)">Environment</div></div>
+            <div style="background:var(--bg);border-radius:8px;padding:8px 4px"><div style="font-size:1.1rem;font-weight:800;color:var(--orange)">L</div><div style="font-size:.62rem;color:var(--ink2)">Legal</div></div>
+          </div>
+          <div style="margin-top:10px;font-size:.78rem;color:var(--ink3);text-align:center">Bayangin bapak-bapak kantoran: <b>Pak Eko Suka Tidur Eh Lama</b> wkwkwk 😂</div>
+        </div>
+
+        <!-- PORTER 5F -->
+        <div style="background:var(--white);border:1.5px solid #FECACA;border-radius:20px;padding:24px;box-shadow:var(--shadow)">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <span style="font-size:1.5rem">⚔️</span>
+            <div>
+              <div style="font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--red)">Mnemonik #4</div>
+              <div style="font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:var(--ink)">Hafal Porter's Five Forces</div>
+            </div>
+          </div>
+          <div style="background:var(--red-soft);border-radius:12px;padding:14px 18px;margin-bottom:12px;text-align:center">
+            <p style="font-size:.9rem;color:var(--red);font-weight:700;font-style:italic">"Pendatang Baru Bikin Susah, Pemasok Pembeli Pun Susah"</p>
+          </div>
+          <div style="display:grid;gap:8px">
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg);border-radius:10px">
+              <span style="font-size:1.1rem">⬆️</span>
+              <div>
+                <div style="font-size:.78rem;font-weight:700;color:var(--ink)">Threat of New Entrants</div>
+                <div style="font-size:.72rem;color:var(--ink3)">Hambatan bagi pendatang baru (modal, paten, loyalitas)</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg);border-radius:10px">
+              <span style="font-size:1.1rem">⬅️</span>
+              <div>
+                <div style="font-size:.78rem;font-weight:700;color:var(--ink)">Bargaining Power of Suppliers</div>
+                <div style="font-size:.72rem;color:var(--ink3)">Daya tawar pemasok — semakin sedikit pemasok = makin kuat</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg);border-radius:10px">
+              <span style="font-size:1.1rem">➡️</span>
+              <div>
+                <div style="font-size:.78rem;font-weight:700;color:var(--ink)">Bargaining Power of Buyers</div>
+                <div style="font-size:.72rem;color:var(--ink3)">Daya tawar pembeli — banyak pilihan = pembeli makin kuat</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg);border-radius:10px">
+              <span style="font-size:1.1rem">⬇️</span>
+              <div>
+                <div style="font-size:.78rem;font-weight:700;color:var(--ink)">Threat of Substitutes</div>
+                <div style="font-size:.72rem;color:var(--ink3)">Ancaman produk pengganti lebih murah/lebih baik</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(135deg,var(--blue),#1D4ED8);border-radius:10px">
+              <span style="font-size:1.1rem">⚡</span>
+              <div>
+                <div style="font-size:.78rem;font-weight:700;color:white">Rivalry Among Competitors</div>
+                <div style="font-size:.72rem;color:rgba(255,255,255,.7)">Persaingan langsung dalam industri yang sama</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SWOT CERITA -->
+        <div style="background:var(--white);border:1.5px solid #DDD6FE;border-radius:20px;padding:24px;box-shadow:var(--shadow)">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <span style="font-size:1.5rem">📖</span>
+            <div>
+              <div style="font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7C3AED">Cerita Lucu #5</div>
+              <div style="font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:var(--ink)">Hafal 4 Strategi SWOT dengan Cerita</div>
+            </div>
+          </div>
+          <div style="background:#F5F3FF;border-radius:12px;padding:16px;margin-bottom:14px;font-size:.84rem;color:var(--ink2);line-height:1.8;border-left:3px solid #7C3AED">
+            <b>Bayangin lo jualan gorengan di kampus:</b><br><br>
+            🟦 <b>SO (Perluasan):</b> Lo jago goreng (Strength) + kampus lagi rame mahasiswa baru (Opportunity) → Gas buka gerai baru! Agresif banget!<br><br>
+            🟥 <b>WO (Turn-around):</b> Modalnya tipis (Weakness) + ada program KKN yang butuh katering (Opportunity) → Minta bantuan temen dulu baru ikut tender!<br><br>
+            🟩 <b>ST (Diversifikasi):</b> Lo udah punya pelanggan setia (Strength) + ada angkringan baru buka (Threat) → Bikin menu spesial yang mereka nggak punya!<br><br>
+            🟨 <b>WT (Defensif):</b> Modal tipis (Weakness) + musim ujian sepi (Threat) → Hemat dulu, kurangi produksi, survive aja. Konsolidasi!
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div style="background:var(--blue-soft);border-radius:10px;padding:12px;text-align:center">
+              <div style="font-weight:800;color:var(--blue);font-size:.9rem">SO = Agresif</div>
+              <div style="font-size:.72rem;color:var(--ink3);margin-top:2px">S > W & O > T</div>
+            </div>
+            <div style="background:var(--red-soft);border-radius:10px;padding:12px;text-align:center">
+              <div style="font-weight:800;color:var(--red);font-size:.9rem">WO = Turn-around</div>
+              <div style="font-size:.72rem;color:var(--ink3);margin-top:2px">Perbaiki kelemahan dulu</div>
+            </div>
+            <div style="background:var(--green-soft);border-radius:10px;padding:12px;text-align:center">
+              <div style="font-weight:800;color:var(--green);font-size:.9rem">ST = Diversifikasi</div>
+              <div style="font-size:.72rem;color:var(--ink3);margin-top:2px">Kekuatan vs ancaman</div>
+            </div>
+            <div style="background:var(--yellow-soft);border-radius:10px;padding:12px;text-align:center">
+              <div style="font-weight:800;color:var(--yellow);font-size:.9rem">WT = Konsolidasi</div>
+              <div style="font-size:.72rem;color:var(--ink3);margin-top:2px">S &lt; W & O &lt; T</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 TUGAS CIO -->
+        <div style="background:var(--white);border:1.5px solid #BBF7D0;border-radius:20px;padding:24px;box-shadow:var(--shadow)">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <span style="font-size:1.5rem">👔</span>
+            <div>
+              <div style="font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--green)">Cerita Lucu #6</div>
+              <div style="font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:var(--ink)">7 Tugas CIO — Hafal Pakai Cerita Bos IT</div>
+            </div>
+          </div>
+          <div style="background:var(--green-soft);border-radius:12px;padding:16px;font-size:.84rem;color:var(--ink2);line-height:1.9;border-left:3px solid var(--green)">
+            Bayangin CIO itu kayak <b>"Bos IT yang Keren"</b>:<br><br>
+            <b>1. Strategi</b> 🗺️ → Dia bikin peta jalan digital — "kita mau kemana 10 tahun lagi"<br>
+            <b>2. Implementasi</b> 🔧 → Ngawasin biar teknologi baru dipasang bener, nggak asal-asalan<br>
+            <b>3. Anggaran</b> 💰 → Ngatur duit IT, hitung ROI biar nggak boncos<br>
+            <b>4. Keamanan</b> 🔒 → Jagain data perusahaan dari hacker, backup, enkripsi<br>
+            <b>5. Pimpin Tim</b> 👥 → Motivasi anak buah IT + jembatan ke divisi lain<br>
+            <b>6. Inovasi</b> 🤖 → Adopsi AI, IoT, Big Data — nggak mau ketinggalan zaman<br>
+            <b>7. KPI</b> 📊 → Ukur semua → evaluasi → lapor ke atasan
+          </div>
+          <div style="margin-top:10px;background:var(--bg);border-radius:10px;padding:12px;text-align:center">
+            <div style="font-size:.75rem;font-weight:700;color:var(--ink2)">Mnemonik singkat: <span style="color:var(--green)">"SIAKPIK"</span></div>
+            <div style="font-size:.7rem;color:var(--ink3);margin-top:4px">Strategi · Implementasi · Anggaran · Keamanan · Pimpin · Inovasi · KPI</div>
+          </div>
+        </div>
+
+        <!-- WARD PEPPARD -->
+        <div style="background:var(--white);border:1.5px solid #BFDBFE;border-radius:20px;padding:24px;box-shadow:var(--shadow)">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <span style="font-size:1.5rem">⚙️</span>
+            <div>
+              <div style="font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--blue)">Visualisasi #7</div>
+              <div style="font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:var(--ink)">Hafal Ward & Peppard: INPUT → PROSES → OUTPUT</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:stretch;gap:8px;margin-bottom:12px">
+            <div style="flex:1;background:var(--blue-soft);border-radius:12px;padding:12px;text-align:center">
+              <div style="font-weight:800;color:var(--blue);font-size:.8rem;margin-bottom:8px">INPUT (4)</div>
+              <div style="font-size:.72rem;color:var(--ink2);line-height:1.9">Int. Business<br>Ext. Business<br>Int. IS/IT<br>Ext. IS/IT</div>
+            </div>
+            <div style="display:flex;align-items:center;color:var(--ink3);font-size:1.2rem">→</div>
+            <div style="flex:1;background:var(--orange-soft);border-radius:12px;padding:12px;text-align:center">
+              <div style="font-weight:800;color:var(--orange);font-size:.8rem;margin-bottom:8px">PROSES</div>
+              <div style="font-size:.72rem;color:var(--ink2);line-height:1.9">BSC<br>CSF<br>SWOT</div>
+            </div>
+            <div style="display:flex;align-items:center;color:var(--ink3);font-size:1.2rem">→</div>
+            <div style="flex:1;background:var(--green-soft);border-radius:12px;padding:12px;text-align:center">
+              <div style="font-weight:800;color:var(--green);font-size:.8rem;margin-bottom:8px">OUTPUT (3+1)</div>
+              <div style="font-size:.72rem;color:var(--ink2);line-height:1.9">Bisnis IS<br>IS/IT Mgmt<br>IT Strategy<br>📁 Portfolio</div>
+            </div>
+          </div>
+          <div style="background:var(--bg);border-radius:10px;padding:12px;font-size:.78rem;color:var(--ink2);text-align:center">
+            Bayangin kayak pabrik: <b>bahan baku (Input)</b> → masuk <b>mesin (Proses)</b> → keluar <b>produk jadi (Output = Portfolio)</b> 🏭
+          </div>
+        </div>
+
+        <!-- EVOLUSI SI -->
+        <div style="background:var(--white);border:1.5px solid #FEF08A;border-radius:20px;padding:24px;box-shadow:var(--shadow)">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <span style="font-size:1.5rem">⏳</span>
+            <div>
+              <div style="font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--yellow)">Timeline #8</div>
+              <div style="font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:var(--ink)">Hafal 6 Era Evolusi SI — Cerita Perkembangan Teknologi</div>
+            </div>
+          </div>
+          <div style="display:grid;gap:6px">
+            <div style="display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--bg);border-radius:8px">
+              <span style="font-size:.85rem;min-width:80px;font-weight:700;color:var(--ink3)">Pra-1950</span>
+              <span style="font-size:.75rem;color:var(--ink2)">✍️ <b>Manual</b> — catat pakai tangan, lambat & sering salah</span>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--bg);border-radius:8px">
+              <span style="font-size:.85rem;min-width:80px;font-weight:700;color:var(--ink3)">1950-70</span>
+              <span style="font-size:.75rem;color:var(--ink2)">🖥️ <b>EDP</b> — mainframe gede seukuran kamar, otomatisasi admin</span>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--bg);border-radius:8px">
+              <span style="font-size:.85rem;min-width:80px;font-weight:700;color:var(--ink3)">1970-80</span>
+              <span style="font-size:.75rem;color:var(--ink2)">📊 <b>SIM</b> — laporan berkala buat bos, minikomputer</span>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--bg);border-radius:8px">
+              <span style="font-size:.85rem;min-width:80px;font-weight:700;color:var(--ink3)">1980-90</span>
+              <span style="font-size:.75rem;color:var(--ink2)">💻 <b>DSS/EIS</b> — PC muncul, analisis ad-hoc, database relasional</span>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--bg);border-radius:8px">
+              <span style="font-size:.85rem;min-width:80px;font-weight:700;color:var(--ink3)">1990-2000</span>
+              <span style="font-size:.75rem;color:var(--ink2)">🌐 <b>Internet/ERP</b> — semua terhubung, ERP, CRM, WWW</span>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;padding:8px 12px;background:linear-gradient(90deg,#EEF3FF,#F0FDF4);border-radius:8px;border:1px solid #BFDBFE">
+              <span style="font-size:.85rem;min-width:80px;font-weight:700;color:var(--blue)">2010-kini</span>
+              <span style="font-size:.75rem;color:var(--ink2)">🤖 <b>Digital</b> — AI, Cloud, IoT, Blockchain — SI = inti bisnis!</span>
+            </div>
+          </div>
+          <div style="margin-top:10px;background:var(--yellow-soft);border-radius:10px;padding:10px 12px;font-size:.75rem;color:var(--ink2);text-align:center">
+            Gampangnya: <b>Manual → Mainframe → Mini → PC → Internet → AI</b> 🚀
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PREDIKSI UTS -->
+    <div id="prediksi" class="page">
+      <div class="page-header">
+        <h1>🔮 Prediksi <em>Soal UTS</em></h1>
+        <p>10 soal essay prediksi dari P1–P6. Tulis jawaban lo, lalu bandingkan dengan model jawaban!</p>
+      </div>
+
+      <div id="predList"></div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ── NAV ──
+function goTo(id, navEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(navEl) navEl.classList.add('active');
+  if(id==='flashcard') initFC();
+  if(id==='quiz' && !qStarted) initQ();
+  if(id==='match') initMatch();
+  if(id==='prediksi') initPrediksi();
+  if(window.innerWidth < 768) closeSidebar();
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// ── ACCORDION ──
+let openedIdx = new Set();
+function toggleAcc(head) {
+  const body = head.nextElementSibling;
+  const chevron = head.querySelector('.acc-chevron');
+  const idx = [...document.querySelectorAll('.acc-head')].indexOf(head);
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.acc-body').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.acc-chevron').forEach(c => c.classList.remove('open'));
+  if (!isOpen) {
+    body.classList.add('open');
+    chevron.classList.add('open');
+    openedIdx.add(idx);
+    updateProgress();
+  }
+}
+function updateProgress() {
+  const keys = ['p1','p2','p3','p4','p5'];
+  keys.forEach((k,i) => {
+    const pct = openedIdx.has(i) ? 100 : 0;
+    document.getElementById(k+'f').style.width = pct+'%';
+    document.getElementById(k+'p').textContent = pct+'%';
+  });
+}
+
+// ── FLASHCARDS ──
+const cards = [
+  {q:"Apa kepanjangan PSSI?", a:"Perencanaan Strategis Sistem Informasi\n(Strategic Information Systems Planning)"},
+  {q:"3 Level Perencanaan SI/TI?", a:"1. Jangka Panjang\n2. Jangka Menengah\n3. Jangka Pendek"},
+  {q:"Definisi Strategi menurut Hartono (2006)?", a:"Serangkaian kegiatan kompetitif dan pendekatan bisnis yang diterapkan manajemen dalam menjalankan kegiatan operasional organisasi"},
+  {q:"Era SIM: kapan dan fokus apa?", a:"1970–1980-an\nFokus: laporan berkala untuk membantu manajer pengambilan keputusan taktis menggunakan minikomputer"},
+  {q:"4 INPUT dalam Framework Ward & Peppard?", a:"1. Internal Business Environment\n2. External Business Environment\n3. Internal IS/IT Environment\n4. External IS/IT Environment"},
+  {q:"3 OUTPUT Framework Ward & Peppard?", a:"1. Business IS Strategies\n2. IS/IT Management Strategy\n3. IT Strategy\n→ Future Application Portfolio"},
+  {q:"Apa itu McFarlan's Strategic Grid?", a:"Tools untuk mengklasifikasikan Current Application Portfolio — posisi aplikasi yang sudah ada saat ini berdasarkan dampak strategis"},
+  {q:"SWOT = singkatan dari?", a:"S = Strengths (Kekuatan internal)\nW = Weaknesses (Kelemahan internal)\nO = Opportunities (Peluang eksternal)\nT = Threats (Ancaman eksternal)"},
+  {q:"Strategi SO dalam SWOT?", a:"Gunakan KEKUATAN untuk memanfaatkan PELUANG → strategi Agresif / Perluasan (S > W & O > T)"},
+  {q:"Kapan organisasi pakai strategi Konsolidasi?", a:"Ketika S < W dan O < T — kelemahan lebih besar dari kekuatan, ancaman lebih besar dari peluang → Strategi WT (Defensif)"},
+  {q:"Sebutkan Porter's Five Forces!", a:"1. Threat of New Entrants\n2. Bargaining Power of Suppliers\n3. Bargaining Power of Buyers\n4. Threat of Substitutes\n5. Rivalry Among Competitors"},
+  {q:"PESTEL singkatan dari?", a:"P = Politik\nE = Ekonomi\nS = Sosial Budaya\nT = Teknologi\nE = Environment\nL = Legal (Hukum)"},
+  {q:"7 Tugas utama CIO?", a:"1. Strategi IT Jangka Panjang\n2. Implementasi Teknologi\n3. Anggaran IT\n4. Keamanan Data\n5. Pimpin Tim IT\n6. Adopsi Inovasi Digital\n7. Ukur Kinerja (KPI)"},
+  {q:"Apa itu CIO Virtual?", a:"Layanan setara CIO konvensional tapi lebih fleksibel & efisien — solusi untuk perusahaan yang tidak mampu memiliki CIO internal penuh waktu"},
+  {q:"Teknologi Era Digital (2010-sekarang)?", a:"Cloud Computing · Big Data · AI (Kecerdasan Buatan) · IoT (Internet of Things) · Blockchain"},
+  {q:"Apa itu Perencanaan Strategis?", a:"Perencanaan jangka panjang (5–10 tahun) berdasarkan sasaran bisnis organisasi, fokus pada lingkungan eksternal & keunggulan kompetitif"},
+  {q:"Proses PSSI ada 4 tahap — sebutkan!", a:"1. Menilai/Assess (SWOT)\n2. Merancang/Design (Visi-Misi)\n3. Membangun/Goals (SMART)\n4. Mengelola/Manage (People, Sistem, Proses)"},
+  {q:"SMART dalam Goals PSSI artinya?", a:"S = Spesifik\nM = Measurable (Terukur)\nA = dapat diCApai\nR = Realistis\nT = Terikat Waktu"},
+  {q:"Beda Visi vs Misi Strategis?", a:"Visi = jalur bisnis masa depan — 'ke mana kita akan pergi'\nMisi = aktivitas bisnis saat ini — 'siapa kita dan apa yang kita lakukan'"},
+  {q:"Threat of Substitutes itu apa?", a:"Ancaman produk/jasa pengganti yang lebih murah atau kualitas lebih baik dengan biaya pengalihan rendah → semakin sedikit substitusi = makin menguntungkan"},
+  {q:"Internal IS/IT Environment mencakup?", a:"Software · Hardware · Brainware · Network & Communication · Procedure"},
+  {q:"Kapan Bargaining Power of Buyers tinggi?", a:"Ketika banyak produk pengganti tersedia, stok banyak tapi pembeli sedikit → pembeli bisa tuntut harga lebih rendah atau kualitas lebih tinggi"},
+  {q:"3 Peran SI dalam bisnis?", a:"1. Menunjang bisnis operasional\n2. Menunjang pengambilan keputusan manajerial\n3. Menunjang keunggulan strategis kompetitif"},
+  {q:"Phase 3 Strategic Maturity orientasinya?", a:"Competitor Oriented — mulai menganalisis faktor eksternal dan melihat pesaing yang punya segmentasi pasar sama"},
+  {q:"Keterbatasan Analisis SWOT?", a:"1. Terlalu menekankan faktor internal\n2. Bersifat statis (abaikan perubahan)\n3. Sangat subjektif\n4. Kekuatan ≠ selalu keunggulan kompetitif"},
+];
+
+let fcIdx = 0, fcVisited = new Set();
+function initFC() {
+  fcVisited.clear(); fcIdx = 0; renderFC();
+  const dots = document.getElementById('fcDots');
+  dots.innerHTML = cards.map((_,i) => `<div class="fc-dot" id="dot${i}"></div>`).join('');
+  updateDots();
+}
+function renderFC() {
+  document.getElementById('fcQ').textContent = cards[fcIdx].q;
+  document.getElementById('fcA').textContent = cards[fcIdx].a;
+  document.getElementById('fcCount').textContent = `${fcIdx+1} / ${cards.length}`;
+  document.getElementById('fcInner').classList.remove('flipped');
+  fcVisited.add(fcIdx);
+  updateDots();
+}
+function flipFC() { document.getElementById('fcInner').classList.toggle('flipped'); }
+function fcGo(d) { fcIdx = (fcIdx+d+cards.length)%cards.length; renderFC(); }
+function updateDots() {
+  cards.forEach((_,i) => {
+    const d = document.getElementById('dot'+i);
+    if(!d) return;
+    d.className = 'fc-dot' + (i===fcIdx?' current':fcVisited.has(i)?' visited':'');
+  });
+}
+
+// ── QUIZ ──
+const questions = [
+  {q:"PSSI adalah singkatan dari...",opts:["Perencanaan Strategis Sistem Informasi","Perencanaan Sistem Strategis IT","Pengembangan Strategis SI","Pengelolaan Strategi Informasi"],ans:0,ex:"PSSI = Perencanaan Strategis Sistem Informasi (Strategic IS Planning)"},
+  {q:"Ward & Peppard: berapa INPUT utama dalam framework?",opts:["2","3","4","5"],ans:2,ex:"4 input: Internal Business Env, External Business Env, Internal IS/IT Env, External IS/IT Env"},
+  {q:"OUTPUT akhir Framework Ward & Peppard adalah...",opts:["Strategic Plan","Future Application Portfolio","Business Model Canvas","IT Roadmap"],ans:1,ex:"Output akhirnya adalah Future Application Portfolio yang jadi dasar pengembangan SI ke depan"},
+  {q:"Era EDP (Electronic Data Processing) berlangsung kapan?",opts:["Pra-1950","1950-1970","1970-1980","1980-1990"],ans:1,ex:"Era EDP 1950-1970an, menggunakan komputer mainframe untuk otomatisasi tugas administratif"},
+  {q:"Dalam SWOT, Strengths & Weaknesses termasuk faktor...",opts:["Eksternal","Internal","Kompetitif","Strategis"],ans:1,ex:"S & W = faktor INTERNAL organisasi. O & T = faktor EKSTERNAL"},
+  {q:"Strategi WO dalam SWOT berarti...",opts:["Gunakan kekuatan untuk manfaatkan peluang","Atasi kelemahan dengan manfaatkan peluang","Gunakan kekuatan untuk hindari ancaman","Minimalkan kelemahan untuk hindari ancaman"],ans:1,ex:"WO = hilangkan Weakness dengan memanfaatkan Opportunity (Turn-around strategy)"},
+  {q:"Porter's Five Forces dikembangkan oleh...",opts:["Peter Drucker","Michael E. Porter","Philip Kotler","John Ward"],ans:1,ex:"Michael E. Porter, pelopor manajemen strategis modern"},
+  {q:"PESTEL adalah analisis...",opts:["Internal organisasi","Kompetitor langsung","Makro-lingkungan eksternal","Alternatif Porter's model"],ans:2,ex:"PESTEL = analisis makro-lingkungan EKSTERNAL yang mempengaruhi semua perusahaan"},
+  {q:"'E' kedua dalam PESTEL singkatan dari...",opts:["Ekonomi","Eksternal","Efisiensi","Environment/Lingkungan"],ans:3,ex:"PESTEL: Politik, Ekonomi, Sosial, Teknologi, Environment, Legal"},
+  {q:"Berapa tugas utama CIO yang disebutkan dalam materi?",opts:["5","6","7","8"],ans:2,ex:"7 tugas CIO: Strategi IT, Implementasi, Anggaran, Keamanan, Tim IT, Inovasi Digital, KPI"},
+  {q:"CIO Virtual hadir sebagai solusi untuk...",opts:["Keamanan siber perusahaan","Perusahaan yang tak mampu punya CIO internal","Perencanaan jangka panjang","Pengelolaan database"],ans:1,ex:"CIO Virtual memberikan layanan setara CIO tapi lebih fleksibel dan efisien dari segi biaya"},
+  {q:"McFarlan's Strategic Grid digunakan untuk...",opts:["Analisis eksternal","Current Application Portfolio","Future Planning","SWOT Analysis"],ans:1,ex:"McFarlan's Grid = tools untuk mengklasifikasikan Current Application Portfolio"},
+  {q:"S < W dan O < T → strategi SWOT yang tepat...",opts:["Perluasan (SO)","Diversifikasi (ST)","Konsolidasi (WT)","Turn-around (WO)"],ans:2,ex:"S<W dan O<T → Konsolidasi/Defensif. Kelemahan dan ancaman dominan"},
+  {q:"Threat of Substitutes adalah ancaman dari...",opts:["Pendatang baru di industri","Produk pengganti lebih murah/lebih baik","Pembeli yang menekan harga","Pemasok yang naikkan harga"],ans:1,ex:"Threat of Substitutes = ancaman produk/jasa pengganti yang bisa merebut pelanggan"},
+  {q:"Era Digital (2010-sekarang), SI berperan sebagai...",opts:["Alat administrasi","Alat pendukung saja","Inti dari strategi bisnis","Sistem pelaporan rutin"],ans:2,ex:"Era Digital: SI/TI bukan lagi alat pendukung, tapi menjadi INTI dari strategi bisnis"},
+  {q:"Perencanaan strategis umumnya mencakup rentang waktu...",opts:["1-2 tahun","2-3 tahun","5-10 tahun","10-20 tahun"],ans:2,ex:"Perencanaan strategis biasanya 5-10 tahun menggunakan skenario atau metode perencanaan lain"},
+  {q:"Rivalry Among Competitors menggambarkan...",opts:["Ancaman produk baru","Tingkat persaingan langsung dalam industri yang sama","Kekuatan negosiasi pembeli","Hambatan masuk industri"],ans:1,ex:"Rivalry = persaingan antar kompetitor existing dalam industri/market yang sama"},
+  {q:"Internal IS/IT Environment dalam Ward & Peppard mencakup...",opts:["Porter's Five Forces","Software, Hardware, Brainware, Network, Procedure","SWOT Analysis","Stakeholder & Pressure Group"],ans:1,ex:"Internal IS/IT Env = SW, HW, Brainware, Network & Communication, Procedure"},
+  {q:"Proses PSSI terdiri dari tahapan...",opts:["Plan, Do, Check","Assess, Design, Goals, Manage","Input, Process, Output","Analyze, Strategize, Implement"],ans:1,ex:"Proses PSSI: Menilai (Assess) → Merancang (Design) → Membangun (Goals) → Mengelola (Manage)"},
+  {q:"Definisi Strategi Hartono (2006) berfokus pada...",opts:["Perencanaan jangka pendek","Rangkaian kegiatan kompetitif dan pendekatan bisnis","Analisis lingkungan eksternal","Manajemen SDM"],ans:1,ex:"Hartono: Strategi = serangkaian kegiatan kompetitif dan pendekatan bisnis yang diterapkan manajemen"},
+  {q:"Bargaining Power of Buyers TINGGI ketika...",opts:["Pembeli sedikit dan produk langka","Banyak produk pengganti dan stok banyak","Pemasok sangat terbatas","Hambatan masuk industri tinggi"],ans:1,ex:"Daya tawar pembeli tinggi = banyak pilihan alternatif, pembeli bisa pilih-pilih produk/harga"},
+  {q:"PESTEL termasuk kategori analisis...",opts:["Internal & Eksternal","Internal saja","Eksternal saja (makro)","Kompetitor langsung"],ans:2,ex:"PESTEL adalah analisis EKSTERNAL makro-lingkungan — faktor di luar kendali perusahaan"},
+  {q:"Yang BUKAN manfaat PSSI adalah...",opts:["Identifikasi aplikasi yang diperlukan","Membantu menjalankan strategi bisnis","Mendefinisikan strategi bisnis baru","Menggantikan seluruh sistem IT lama"],ans:3,ex:"PSSI bukan untuk menggantikan semua sistem lama, tapi merencanakan kebutuhan IS/IT strategis ke depan"},
+  {q:"Phase 3 Strategic Management Maturity orientasinya...",opts:["Financial planning","Forecast-based","Competitor oriented","Innovation oriented"],ans:2,ex:"Phase 3 = Externally-orientated planning, mulai analisis kompetitor (competitor oriented)"},
+  {q:"Visi strategis berkaitan dengan...",opts:["Aktivitas bisnis saat ini","Jalur bisnis masa depan — ke mana kita akan pergi","Evaluasi kinerja tahunan","Analisis kekuatan internal"],ans:1,ex:"Visi = masa depan perusahaan ('ke mana kita akan pergi') vs Misi = aktivitas saat ini"},
+  {q:"Pressure Group dalam PSSI adalah...",opts:["Tim manajemen internal","Kelompok terorganisir yang pengaruhi keputusan/kebijakan","Kompetitor utama","Departemen IT"],ans:1,ex:"Pressure Group = kelompok terorganisir untuk mempengaruhi keputusan (contoh: Greenpeace, Amnesty International)"},
+  {q:"BSC, CSF, SWOT adalah tools di tahap mana dalam Ward & Peppard?",opts:["Input","Proses","Output","Evaluasi"],ans:1,ex:"BSC, CSF, SWOT adalah tools dalam IS/IT Strategy PROCESS (tahap proses)"},
+  {q:"Hambatan bagi pendatang baru (Threat of New Entrants) termasuk...",opts:["Harga produk murah","Loyalitas pelanggan yang kuat","Banyak produk pengganti","Daya tawar pembeli rendah"],ans:1,ex:"Loyalitas pelanggan = hambatan karena pendatang baru susah merebut pelanggan yang sudah loyal"},
+  {q:"'M' dalam SMART tujuan PSSI artinya...",opts:["Manageable","Measurable (Terukur)","Meaningful","Motivating"],ans:1,ex:"SMART: Spesifik, Measurable (Terukur), dapat diCApai, Realistis, Terikat waktu"},
+  {q:"Peran SI menunjang pengambilan keputusan maksudnya...",opts:["Menggantikan keputusan manajemen","Kombinasikan info untuk bantu manajer keputusan lebih baik","Mempercepat produksi","Mengelola keuangan otomatis"],ans:1,ex:"SI membantu manajer mengkombinasikan informasi, mengidentifikasi tren, dan mengevaluasi keputusan sebelumnya"},
+];
+
+let qIdx=0, qScore=0, qStarted=false, qShuffled=[];
+function initQ() {
+  qStarted=true; qShuffled=[...questions].sort(()=>Math.random()-.5);
+  qIdx=0; qScore=0;
+  document.getElementById('quizGame').style.display='block';
+  document.getElementById('qResult').classList.remove('show');
+  renderQ();
+}
+function renderQ() {
+  const q = qShuffled[qIdx];
+  document.getElementById('qLabel').textContent=`Soal ${qIdx+1} / ${qShuffled.length}`;
+  document.getElementById('qTag').textContent=`Soal #${qIdx+1}`;
+  document.getElementById('qFill').style.width=`${((qIdx+1)/qShuffled.length)*100}%`;
+  document.getElementById('qXP').textContent=`${qScore} XP`;
+  document.getElementById('qText').textContent=q.q;
+  const letters=['A','B','C','D'];
+  document.getElementById('qOpts').innerHTML = q.opts.map((o,i)=>
+    `<button class="quiz-opt" onclick="pickAns(${i})"><span class="quiz-opt-letter">${letters[i]}</span>${o}</button>`
+  ).join('');
+  document.getElementById('qFb').className='quiz-feedback';
+  document.getElementById('qNext').classList.remove('show');
+}
+function pickAns(i) {
+  const q = qShuffled[qIdx];
+  document.querySelectorAll('.quiz-opt').forEach(o=>o.setAttribute('disabled',''));
+  document.querySelectorAll('.quiz-opt')[q.ans].classList.add('correct');
+  const fb = document.getElementById('qFb');
+  if(i===q.ans){
+    document.querySelectorAll('.quiz-opt')[i].classList.add('correct');
+    qScore+=10; addXP(10);
+    fb.innerHTML=`<span class="qf-icon">✅</span><span>Benar! ${q.ex}</span>`;
+    fb.className='quiz-feedback show ok';
+  } else {
+    document.querySelectorAll('.quiz-opt')[i].classList.add('wrong');
+    fb.innerHTML=`<span class="qf-icon">❌</span><span>Salah. ${q.ex}</span>`;
+    fb.className='quiz-feedback show fail';
+  }
+  document.getElementById('qXP').textContent=`${qScore} XP`;
+  document.getElementById('qNext').classList.add('show');
+}
+function nextQ() {
+  qIdx++;
+  if(qIdx>=qShuffled.length) showQResult();
+  else renderQ();
+}
+function showQResult() {
+  document.getElementById('quizGame').style.display='none';
+  const res=document.getElementById('qResult');
+  res.classList.add('show');
+  const pct=Math.round((qScore/(qShuffled.length*10))*100);
+  document.getElementById('rScore').textContent=pct+'%';
+  document.getElementById('rEmoji').textContent=pct>=80?'🔥':pct>=60?'👍':'📚';
+  document.getElementById('rMsg').textContent=pct>=80?`Skor ${pct}% — Luar biasa! Siap UTS nih, Dic! Gas!`:pct>=60?`Skor ${pct}% — Lumayan, review yang salah ya biar makin mantap!`:`Skor ${pct}% — Masih perlu belajar lagi. Baca materi dulu terus coba lagi!`;
+  setTimeout(()=>document.getElementById('rBar').style.width=pct+'%', 300);
+}
+function restartQ() { qStarted=false; initQ(); }
+
+// ── MATCH ──
+const pairs=[
+  {t:"Ward & Peppard",d:"Framework PSSI: Input → Proses → Output → Portfolio"},
+  {t:"Analisis SWOT",d:"Strengths, Weaknesses, Opportunities, Threats"},
+  {t:"CIO",d:"Chief Information Officer — pemimpin strategis IT"},
+  {t:"Analisis PESTEL",d:"Analisis makro-lingkungan eksternal perusahaan"},
+  {t:"McFarlan's Grid",d:"Tools klasifikasi Current Application Portfolio"},
+  {t:"Porter's Five Forces",d:"Framework 5 kekuatan kompetitif industri"},
+  {t:"Perencanaan Strategis",d:"Perencanaan jangka panjang 5–10 tahun"},
+  {t:"Future App Portfolio",d:"Output akhir dari proses Ward & Peppard"},
+];
+let mSel=null, mMatched=0;
+function initMatch() {
+  mSel=null; mMatched=0;
+  document.getElementById('mMatched').textContent='0';
+  const left=document.getElementById('mLeft'), right=document.getElementById('mRight');
+  left.innerHTML=''; right.innerHTML='';
+  const ts=[...pairs].sort(()=>Math.random()-.5);
+  const ds=[...pairs].sort(()=>Math.random()-.5);
+  ts.forEach(p=>{
+    const el=document.createElement('div');
+    el.className='match-chip'; el.textContent=p.t;
+    el.dataset.term=p.t; el.dataset.side='term';
+    el.onclick=()=>handleMatch(el);
+    left.appendChild(el);
+  });
+  ds.forEach(p=>{
+    const el=document.createElement('div');
+    el.className='match-chip'; el.textContent=p.d;
+    el.dataset.def=p.d; el.dataset.side='def';
+    el.onclick=()=>handleMatch(el);
+    right.appendChild(el);
+  });
+}
+function handleMatch(el) {
+  if(el.classList.contains('matched')) return;
+  if(!mSel) { mSel=el; el.classList.add('selected'); return; }
+  if(mSel===el) { el.classList.remove('selected'); mSel=null; return; }
+  const term=mSel.dataset.side==='term'?mSel.dataset.term:el.dataset.term;
+  const def=mSel.dataset.side==='def'?mSel.dataset.def:el.dataset.def;
+  if(!term||!def){ mSel.classList.remove('selected'); mSel=el; el.classList.add('selected'); return; }
+  const hit=pairs.find(p=>p.t===term&&p.d===def);
+  if(hit){
+    mSel.classList.remove('selected'); mSel.classList.add('matched');
+    el.classList.add('matched');
+    mMatched++;
+    document.getElementById('mMatched').textContent=mMatched;
+    if(mMatched===pairs.length){ addXP(50); setTimeout(()=>alert('🎉 Sempurna! +50 XP! Semua pasangan benar!'),200); }
+  } else {
+    mSel.classList.add('shake'); el.classList.add('shake');
+    setTimeout(()=>{ mSel.classList.remove('shake','selected'); el.classList.remove('shake'); mSel=null; },450);
+    return;
+  }
+  mSel=null;
+}
+
+// ── XP ──
+let totalXP=0;
+function addXP(n){ totalXP+=n; document.getElementById('xpVal').textContent=totalXP; }
+
+// ── PREDIKSI UTS ──
+const prediksiSoal = [
+  {
+    no:1, pertemuan:"P1 — Pengantar PSSI", color:"#2563EB",
+    q:"Jelaskan definisi PSSI menurut Lederer & Gardiner (1992) dan Fidler & Rogerson (1996). Apa perbedaan penekanan dari kedua definisi tersebut, dan mengapa PSSI penting bagi organisasi modern?",
+    keywords:["portofolio aplikasi","perencanaan bisnis","strategi organisasi","framework","implementasi","tujuan bisnis"],
+    model:`<b>Definisi PSSI:</b><ul>
+<li><b>Lederer & Gardiner (1992):</b> Proses mengidentifikasi suatu portofolio aplikasi berbasis komputer yang akan membantu organisasi menjalankan perencanaan bisnisnya dan mewujudkan tujuan bisnisnya. Penekanan pada <b>identifikasi portofolio aplikasi</b> yang mendukung bisnis.</li>
+<li><b>Fidler & Rogerson (1996):</b> Sarana untuk mengidentifikasi sistem aplikasi yang mendukung dan meningkatkan strategi organisasi, serta memberikan kerangka acuan (framework) bagi implementasi sistem yang efektif. Penekanan pada <b>penyelarasan SI dengan strategi</b> dan framework implementasi.</li>
+</ul>
+<b>Perbedaan:</b> Lederer & Gardiner fokus pada identifikasi aplikasi untuk mendukung rencana bisnis (lebih operasional), sedangkan Fidler & Rogerson menekankan keselarasan SI dengan strategi organisasi dan framework implementasi (lebih strategis).<br><br>
+<b>Pentingnya PSSI:</b> Tanpa PSSI, organisasi berisiko: peluang bisnis terlewatkan, investasi TI tidak mendukung tujuan bisnis, kurangnya integrasi sistem, tidak ada prioritas SI/TI yang jelas, dan strategi TI tidak koheren dengan strategi bisnis.`,
+    tips:"Sebutkan 2 definisi + jelaskan perbedaan penekanannya + minimal 3 alasan pentingnya PSSI."
+  },
+  {
+    no:2, pertemuan:"P1 — Proses PSSI", color:"#7C3AED",
+    q:"Jelaskan 4 tahap proses PSSI (Assess, Design, Goals, Manage) secara lengkap. Mengapa setiap tahap harus dilakukan secara berurutan? Berikan contoh nyata penerapannya.",
+    keywords:["assess","menilai","swot","design","merancang","visi","misi","goals","smart","manage","mengelola","people","sistem","proses"],
+    model:`<b>4 Tahap Proses PSSI:</b><br><br>
+<b>① ASSESS (Menilai)</b> — Tahap pertama: menganalisis kondisi organisasi secara komprehensif melalui: (a) Perspektif cara pandang, (b) Identifikasi Peluang, (c) Ancaman eksternal & internal, (d) Kekuatan & Kelemahan melalui Analisis SWOT.<br><br>
+<b>② DESIGN (Merancang)</b> — Merancang arah strategis: (a) Misi = "siapa kita dan apa yang kita lakukan", (b) Visi = "ke mana kita akan pergi". Perspektif visi mencakup: Finance, Customer, Operational, People.<br><br>
+<b>③ GOALS (Membangun Rencana)</b> — Menetapkan tujuan yang harus bersifat <b>SMART</b>: Spesifik, Measurable (terukur), dapat diCApai, Realistis, Terikat waktu.<br><br>
+<b>④ MANAGE (Mengelola)</b> — Mengelola implementasi dengan 3 komponen: People (rencana pribadi), Sistem (paling penting!), Proses (review kinerja bulanan).<br><br>
+<b>Urutan wajib berurutan</b> karena: tidak bisa merancang (Design) tanpa tahu kondisi saat ini (Assess), tidak bisa menetapkan Goals tanpa visi-misi (Design), dan tidak bisa Manage tanpa Goals yang jelas.<br><br>
+<b>Contoh:</b> Retail yang mau digitalisasi: Assess kondisi (sistem manual), Design visi (jadi e-commerce terdepan), Goals (launch website dalam 6 bulan), Manage (tim IT + sistem e-commerce + review bulanan).`,
+    tips:"Jelaskan 4 tahap + SMART + alasan urutan + contoh nyata. Ini kemungkinan besar keluar!"
+  },
+  {
+    no:3, pertemuan:"P2 — Evolusi SI", color:"#EA580C",
+    q:"Jelaskan evolusi sistem informasi dari Era Data Processing hingga Era Strategic Information System. Bagaimana perubahan tersebut mempengaruhi peran SI dalam organisasi modern?",
+    keywords:["manual","edp","sim","dss","eis","internet","erp","digital","cloud","ai","iot","mainframe"],
+    model:`<b>Evolusi Sistem Informasi:</b><ul>
+<li><b>Era Manual (Pra-1950):</b> Pencatatan manual — lambat, rentan kesalahan. Peran SI: menyimpan data dasar operasional.</li>
+<li><b>Era EDP/Data Processing (1950-1970):</b> Komputer mainframe untuk otomatisasi administratif (penggajian, penagihan). Peran: efisiensi operasional, belum mendukung keputusan manajerial.</li>
+<li><b>Era SIM (1970-1980):</b> Minikomputer, laporan berkala untuk manajer. Peran: mendukung pengambilan keputusan taktis dan operasional.</li>
+<li><b>Era DSS/EIS (1980-1990):</b> PC, database relasional. Analisis ad-hoc dan prediksi skenario. Peran: mendukung keputusan kompleks manajer senior.</li>
+<li><b>Era Internet/ERP (1990-2000):</b> WWW, ERP, CRM. Peran: integrasi seluruh fungsi bisnis, mengelola rantai pasokan.</li>
+<li><b>Era Digital/Strategis (2010-sekarang):</b> Cloud, Big Data, AI, IoT, Blockchain. Peran: SI bukan lagi alat pendukung, tapi <b>menjadi INTI strategi bisnis</b>.</li>
+</ul>
+<b>Dampak pada organisasi modern:</b> SI menciptakan model bisnis baru, memungkinkan personalisasi pelanggan, menganalisis data prediktif, dan mengoptimalkan operasional. Organisasi yang tidak memanfaatkan SI strategis akan tertinggal dalam persaingan.`,
+    tips:"Sebutkan minimal 5 era + ciri khas masing-masing + analisis perubahan peran SI dari tools → inti bisnis."
+  },
+  {
+    no:4, pertemuan:"P3 — Ward & Peppard", color:"#16A34A",
+    q:"Jelaskan bagaimana framework Ward & Peppard digunakan untuk menyusun perencanaan strategis SI. Analisis hubungan antara lingkungan bisnis internal, eksternal, dan strategi SI yang dihasilkan.",
+    keywords:["input","proses","output","internal business","external business","internal IS/IT","external IS/IT","bsc","csf","swot","future application portfolio","business IS strategies","IT strategy","IS/IT management"],
+    model:`<b>Framework Ward & Peppard — Input → Proses → Output:</b><br><br>
+<b>TAHAP INPUT (4 sumber):</b><ul>
+<li><b>Internal Business Environment:</b> Stakeholder & Pressure Group, Internal Value Chain Analysis, Strengths & Weaknesses. Tujuan: memahami kondisi bisnis internal saat ini.</li>
+<li><b>External Business Environment:</b> Porter's Five Forces, PESTEL Analysis, Opportunities & Threats. Tujuan: memahami tekanan dan peluang dari luar.</li>
+<li><b>Internal IS/IT Environment:</b> Software, Hardware, Brainware, Network & Communication, Procedure. Tujuan: menilai kematangan SI/TI saat ini.</li>
+<li><b>External IS/IT Environment:</b> IT/IS Trends & Issues, penggunaan SI/TI oleh kompetitor. Tujuan: mengidentifikasi peluang teknologi baru.</li>
+</ul>
+<b>TAHAP PROSES:</b> IS/IT Strategy Process menggunakan BSC (Balanced Scorecard), CSF (Critical Success Factors), dan SWOT Analysis untuk mengolah semua input menjadi strategi.<br><br>
+<b>TAHAP OUTPUT (3 strategi → 1 portofolio):</b><ul>
+<li>Business IS Strategies: bagaimana unit bisnis memanfaatkan SI/TI</li>
+<li>IS/IT Management Strategy: kebijakan pengelolaan SI/TI</li>
+<li>IT Strategy: infrastruktur dan teknologi yang dibutuhkan</li>
+<li>→ Menghasilkan <b>Future Application Portfolio</b> sebagai roadmap</li>
+</ul>
+<b>Hubungan:</b> Lingkungan internal bisnis menentukan kebutuhan SI, lingkungan eksternal menentukan ancaman dan peluang, keduanya dianalisis bersama lingkungan IS/IT untuk menghasilkan strategi SI yang selaras dengan kebutuhan bisnis.`,
+    tips:"Soal ini SANGAT mungkin keluar karena ini inti PSSI! Hafal: 4 input, proses (BSC/CSF/SWOT), 3 output + portfolio."
+  },
+  {
+    no:5, pertemuan:"P4 — Analisis SWOT", color:"#DC2626",
+    q:"Jelaskan 4 strategi dalam analisis SWOT (SO, WO, ST, WT). Kapan suatu organisasi disarankan melakukan strategi Perluasan vs Konsolidasi? Berikan contoh kasus nyata.",
+    keywords:["SO","WO","ST","WT","kekuatan","kelemahan","peluang","ancaman","perluasan","konsolidasi","agresif","defensif","turn-around","diversifikasi"],
+    model:`<b>4 Strategi SWOT:</b><ul>
+<li><b>Strategi SO (Strengths-Opportunities):</b> Menggunakan kekuatan internal untuk memanfaatkan peluang eksternal. Strategi agresif/perluasan. Contoh: perusahaan kuat secara teknologi (S) memanfaatkan tren digitalisasi (O) dengan meluncurkan platform baru.</li>
+<li><b>Strategi WO (Weaknesses-Opportunities):</b> Mengatasi kelemahan internal dengan memanfaatkan peluang eksternal (turn-around). Contoh: perusahaan yang SDM IT-nya lemah (W) memanfaatkan program pelatihan pemerintah (O) untuk upgrade skill.</li>
+<li><b>Strategi ST (Strengths-Threats):</b> Menggunakan kekuatan untuk menghindari atau meminimalkan ancaman (diversifikasi). Contoh: brand kuat (S) menghadapi pendatang baru (T) dengan mempererat loyalitas pelanggan.</li>
+<li><b>Strategi WT (Weaknesses-Threats):</b> Meminimalkan kelemahan dan menghindari ancaman (defensif/konsolidasi). Strategi bertahan hidup.</li>
+</ul>
+<b>Perluasan vs Konsolidasi:</b><ul>
+<li><b>Perluasan</b> (S > W dan O > T): kekuatan lebih besar dari kelemahan, peluang lebih besar dari ancaman → ekspansi agresif.</li>
+<li><b>Konsolidasi</b> (S < W dan O < T): kelemahan dan ancaman dominan → bertahan, perkuat fondasi dulu.</li>
+</ul>`,
+    tips:"Sebutkan 4 strategi + penjelasan + kondisi perluasan vs konsolidasi + contoh. Ini sering muncul di UTS!"
+  },
+  {
+    no:6, pertemuan:"P4 — CIO", color:"#7C3AED",
+    q:"Analisis peran strategis CIO dalam organisasi modern. Jelaskan 7 tugas utama CIO dan hubungannya dengan top management. Apa tantangan yang dihadapi CIO saat ini?",
+    keywords:["strategi IT","implementasi","anggaran","keamanan","tim IT","inovasi","KPI","top management","tantangan","siber","digital transformation","AI","cloud"],
+    model:`<b>Peran Strategis CIO:</b> CIO bukan hanya pemimpin teknis, tapi juga <b>pemimpin strategis bisnis</b> yang menyelaraskan teknologi dengan tujuan organisasi.<br><br>
+<b>7 Tugas Utama CIO:</b><ol>
+<li><b>Menyusun Strategi IT Jangka Panjang</b> — roadmap digital yang selaras target bisnis</li>
+<li><b>Mengawasi Implementasi Teknologi</b> — pastikan teknologi berjalan sesuai standar keamanan</li>
+<li><b>Mengelola Anggaran Teknologi</b> — menyeimbangkan inovasi dengan efisiensi biaya, optimalkan ROI</li>
+<li><b>Meningkatkan Keamanan Data & Sistem</b> — enkripsi, backup, disaster recovery</li>
+<li><b>Memimpin Tim IT & Kolaborasi Lintas Departemen</b> — jembatan IT dengan divisi lain</li>
+<li><b>Mengadopsi Inovasi Digital</b> — AI, Big Data, IoT, Cloud</li>
+<li><b>Mengukur Kinerja Teknologi (KPI)</b> — evaluasi efektivitas investasi IT</li>
+</ol>
+<b>Hubungan dengan Top Management:</b> CIO harus mampu menerjemahkan konsep teknis ke bahasa bisnis yang dipahami CEO/direksi. CIO berperan sebagai penghubung antara kapabilitas teknologi dengan visi bisnis perusahaan.<br><br>
+<b>Tantangan CIO saat ini:</b> ancaman siber yang semakin canggih, kecepatan perubahan teknologi (AI, cloud), transformasi digital yang membutuhkan perubahan kultur organisasi, keterbatasan anggaran IT, dan kesenjangan digital dalam SDM.`,
+    tips:"Sebutkan 7 tugas + hubungan dengan top management + minimal 3 tantangan. Ingat mnemonik SIAKPIK!"
+  },
+  {
+    no:7, pertemuan:"P5 — Porter's Five Forces", color:"#EA580C",
+    q:"Sebuah perusahaan retail mengalami penurunan penjualan karena kalah bersaing dengan e-commerce. Analisis kondisi perusahaan menggunakan Porter's Five Forces dan rekomendasikan solusi SI-nya.",
+    keywords:["pendatang baru","pemasok","pembeli","substitusi","persaingan","e-commerce","daya tawar","hambatan","rivalry","new entrants","bargaining power"],
+    model:`<b>Analisis Porter's Five Forces — Retail vs E-Commerce:</b><br><br>
+<b>1. Threat of New Entrants (TINGGI):</b> E-commerce baru terus bermunculan dengan modal rendah. Hambatan masuk industri digital rendah karena hanya perlu platform online.<br><br>
+<b>2. Bargaining Power of Suppliers (SEDANG):</b> Pemasok bisa langsung berjualan di marketplace, mengancam posisi perantara/retailer.<br><br>
+<b>3. Bargaining Power of Buyers (TINGGI):</b> Pembeli sangat kuat — bisa bandingkan harga dari ratusan toko online dalam hitungan detik, memaksa harga kompetitif.<br><br>
+<b>4. Threat of Substitutes (SANGAT TINGGI):</b> E-commerce adalah produk pengganti yang lebih nyaman, lebih murah, tersedia 24/7 — ancaman utama bagi retail konvensional.<br><br>
+<b>5. Rivalry Among Competitors (TINGGI):</b> Persaingan sangat ketat antara sesama retailer dan dengan marketplace digital.<br><br>
+<b>Rekomendasi Solusi SI:</b><ul>
+<li>Implementasi <b>Omnichannel</b> — integrasikan toko fisik dengan platform digital</li>
+<li>Sistem <b>Inventory Management</b> real-time yang terintegrasi</li>
+<li>Platform <b>CRM (Customer Relationship Management)</b> untuk loyalitas pelanggan</li>
+<li>Analitik data pelanggan untuk personalisasi pengalaman belanja</li>
+<li>Sistem POS (Point of Sale) terintegrasi dengan e-commerce</li>
+</ul>`,
+    tips:"Analisis semua 5 forces secara spesifik ke kasus retail + berikan rekomendasi SI minimal 3 solusi."
+  },
+  {
+    no:8, pertemuan:"P5 — PESTEL", color:"#CA8A04",
+    q:"Sebuah instansi pemerintah daerah ingin meningkatkan pelayanan publik berbasis digital. Analisis menggunakan PESTEL dan identifikasi peran CIO dalam mengatasi kendala SDM, infrastruktur, dan integrasi sistem.",
+    keywords:["politik","ekonomi","sosial","teknologi","environment","legal","regulasi","infrastruktur","SDM","integrasi","e-government","digital"],
+    model:`<b>Analisis PESTEL — Pemda Digital:</b><ul>
+<li><b>P (Politik):</b> Kebijakan e-government dari pemerintah pusat mendukung digitalisasi. Regulasi perlindungan data (UU ITE, UU PDP) wajib dipenuhi. Stabilitas politik mempengaruhi konsistensi kebijakan digital.</li>
+<li><b>E (Ekonomi):</b> Keterbatasan anggaran daerah untuk infrastruktur digital. Namun efisiensi jangka panjang signifikan — biaya layanan manual lebih mahal.</li>
+<li><b>S (Sosial):</b> Literasi digital masyarakat masih beragam. Perlu program edukasi masyarakat agar sistem digital dimanfaatkan optimal.</li>
+<li><b>T (Teknologi):</b> Cloud computing memungkinkan infrastruktur hemat biaya. Tren open-source mengurangi biaya lisensi. Integrasi API antar sistem menjadi solusi sistem tidak terintegrasi.</li>
+<li><b>E (Environment):</b> Digitalisasi mengurangi penggunaan kertas — mendukung keberlanjutan lingkungan.</li>
+<li><b>L (Legal):</b> UU Keterbukaan Informasi Publik, UU Pelayanan Publik, dan regulasi keamanan data wajib dipatuhi.</li>
+</ul>
+<b>Peran CIO dalam kasus ini:</b><ul>
+<li>Menyusun roadmap transformasi digital bertahap sesuai anggaran (Strategi IT)</li>
+<li>Melatih SDM IT dan non-IT (Tim IT & SDM)</li>
+<li>Memilih teknologi yang tepat dan terjangkau (Implementasi Teknologi)</li>
+<li>Merancang arsitektur sistem terintegrasi (Integrasi Sistem)</li>
+<li>Memastikan keamanan data warga (Keamanan Data)</li>
+</ul>`,
+    tips:"Analisis semua 6 PESTEL factor + kaitkan dengan kasus + peran CIO minimal 4 poin."
+  },
+  {
+    no:9, pertemuan:"P1-P5 — Integrasi", color:"#16A34A",
+    q:"Analisis hubungan antara strategi bisnis dan strategi SI. Mengapa keduanya harus selaras? Apa dampak jika tidak selaras? Berikan contoh konkret.",
+    keywords:["selaras","alignment","strategi bisnis","strategi SI","dampak","tidak selaras","investasi","tujuan","competitive advantage","efisiensi"],
+    model:`<b>Hubungan Strategi Bisnis dan Strategi SI:</b><br>
+Strategi bisnis menentukan arah organisasi (tujuan, pasar, produk), sedangkan strategi SI menentukan bagaimana teknologi informasi mendukung pencapaian tujuan tersebut. Keduanya harus selaras dalam kerangka <b>Ward & Peppard</b> — strategi bisnis menjadi INPUT yang menentukan OUTPUT strategi SI.<br><br>
+<b>Mengapa harus selaras:</b><ul>
+<li>SI yang tidak selaras = investasi sia-sia (tidak mendukung tujuan bisnis)</li>
+<li>Keselarasan memastikan SI menjadi enabler keunggulan kompetitif</li>
+<li>Memudahkan prioritasi proyek SI berdasarkan nilai bisnis</li>
+<li>Menghindari duplikasi sistem yang tidak perlu</li>
+</ul>
+<b>Dampak jika TIDAK selaras:</b><ul>
+<li>Peluang bisnis terlewatkan karena SI tidak siap mendukung</li>
+<li>Investasi IT tidak memberikan ROI yang diharapkan</li>
+<li>Divisi bisnis dan IT saling menyalahkan (konflik)</li>
+<li>Sistem banyak tapi tidak terintegrasi dan tidak berguna untuk pengambilan keputusan</li>
+<li>Organisasi tertinggal dari kompetitor yang sudah teralign</li>
+</ul>
+<b>Contoh:</b> Bank yang punya strategi bisnis "jadi bank digital terdepan" tapi sistem IT-nya masih mainframe lama dan tidak terintegrasi — strategi bisnis dan SI tidak selaras → nasabah lari ke fintech.`,
+    tips:"Jelaskan hubungan keduanya + mengapa harus selaras (min 3 alasan) + dampak tidak selaras (min 3) + contoh konkret."
+  },
+  {
+    no:10, pertemuan:"P4&P6 — Studi Kasus Komprehensif", color:"#2563EB",
+    q:"Sebuah perusahaan memiliki sistem informasi yang tidak terintegrasi antar divisi. Analisis dampak terhadap kinerja organisasi, pengambilan keputusan, dan efisiensi operasional. Susun solusi berbasis perencanaan strategis SI menggunakan framework Ward & Peppard.",
+    keywords:["tidak terintegrasi","kinerja","pengambilan keputusan","efisiensi","solusi","Ward & Peppard","integrasi","ERP","roadmap","portfolio"],
+    model:`<b>Dampak SI Tidak Terintegrasi:</b><br><br>
+<b>1. Dampak pada Kinerja Organisasi:</b><ul>
+<li>Data duplikat dan inkonsisten antar divisi</li>
+<li>Laporan memerlukan waktu lama karena harus rekap manual</li>
+<li>Keterlambatan respons terhadap perubahan pasar</li>
+<li>Kinerja karyawan terhambat karena bolak-balik sistem berbeda</li>
+</ul>
+<b>2. Dampak pada Pengambilan Keputusan:</b><ul>
+<li>Manajer membuat keputusan berdasarkan data yang tidak akurat/terkini</li>
+<li>Tidak ada <i>single source of truth</i> — tiap divisi punya versi data berbeda</li>
+<li>Analisis lambat karena data harus digabung manual</li>
+<li>Keputusan strategis berisiko karena informasi tidak komprehensif</li>
+</ul>
+<b>3. Dampak pada Efisiensi Operasional:</b><ul>
+<li>Pekerjaan ganda (double entry) di beberapa sistem</li>
+<li>Biaya operasional tinggi karena pemeliharaan banyak sistem terpisah</li>
+<li>Proses bisnis lintas divisi lambat dan sering error</li>
+</ul>
+<b>Solusi Ward & Peppard:</b>
+INPUT: Analisis kondisi SI saat ini (Internal IS/IT Env) → identifikasi gap → PROSES: SWOT + CSF → OUTPUT: Strategi implementasi ERP terintegrasi sebagai Future Application Portfolio. Prioritaskan: (1) ERP untuk integrasi keuangan-operasional, (2) Data Warehouse untuk BI, (3) Dashboard eksekutif real-time.`,
+    tips:"Jawab 3 dampak (kinerja, keputusan, efisiensi) masing-masing min 3 poin + solusi Ward & Peppard. Soal ini PASTI keluar berdasarkan PPT Quiz!"
+  }
+];
+
+let predAnswers = {};
+let predModelVisible = {};
+
+function initPrediksi() {
+  const container = document.getElementById('predList');
+  if(container.innerHTML !== '') return;
+
+  // Summary bar
+  container.innerHTML = `
+    <div class="pred-summary">
+      <div class="pred-summary-stat">
+        <div class="val" style="color:var(--blue)" id="predDone">0</div>
+        <div class="lbl">Dikerjakan</div>
+      </div>
+      <div class="pred-divider"></div>
+      <div class="pred-summary-stat">
+        <div class="val" style="color:var(--green)" id="predGood">0</div>
+        <div class="lbl">Bagus 🔥</div>
+      </div>
+      <div class="pred-divider"></div>
+      <div class="pred-summary-stat">
+        <div class="val" style="color:var(--yellow)" id="predMed">0</div>
+        <div class="lbl">Cukup 👍</div>
+      </div>
+      <div class="pred-divider"></div>
+      <div class="pred-summary-stat">
+        <div class="val" style="color:var(--red)" id="predLow">0</div>
+        <div class="lbl">Perlu Belajar 📚</div>
+      </div>
+      <div class="pred-divider"></div>
+      <div class="pred-summary-stat" style="flex:1">
+        <div style="font-size:.78rem;color:var(--ink3)">💡 Tulis jawaban → klik Cek Jawaban → bandingkan dengan Model Jawaban</div>
+      </div>
+    </div>
+  ` + prediksiSoal.map((s,i) => `
+    <div class="pred-card" id="pcard${i}">
+      <div class="pred-header" onclick="togglePred(${i})">
+        <div class="pred-num" style="background:${s.color}">${s.no}</div>
+        <div class="pred-meta">
+          <div class="pred-pertemuan" style="color:${s.color}">${s.pertemuan}</div>
+          <div class="pred-q">${s.q}</div>
+        </div>
+        <div class="pred-expand-icon" id="picon${i}">▼</div>
+      </div>
+      <div class="pred-body" id="pbody${i}">
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--ink3);margin-bottom:8px">✏️ Tulis Jawabanmu</div>
+        <textarea class="pred-answer-area" id="pans${i}" placeholder="Tulis jawaban kamu di sini... Jangan takut salah, ini latihan! 💪\n\nCoba jelaskan sesuai pemahamanmu dulu, baru cek model jawaban."></textarea>
+        <div class="pred-actions">
+          <button class="pred-btn-check" onclick="cekJawaban(${i})">🔍 Cek Jawaban</button>
+          <button class="pred-btn-model" onclick="toggleModel(${i})">📖 Model Jawaban</button>
+          <button class="pred-btn-clear" onclick="clearAns(${i})">✕ Hapus</button>
+        </div>
+        <div class="pred-feedback-box" id="pfb${i}"></div>
+        <div class="pred-model-box" id="pmodel${i}">
+          <div class="pred-model-title">📖 Model Jawaban Lengkap</div>
+          <div class="pred-model-text">${s.model}</div>
+          <div class="pred-tips">💡 <b>Tips UTS:</b> ${s.tips}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function togglePred(i) {
+  const body = document.getElementById('pbody'+i);
+  const icon = document.getElementById('picon'+i);
+  const isOpen = body.classList.contains('open');
+  // close all
+  prediksiSoal.forEach((_,j)=>{
+    document.getElementById('pbody'+j).classList.remove('open');
+    document.getElementById('picon'+j).classList.remove('open');
+  });
+  if(!isOpen){ body.classList.add('open'); icon.classList.add('open'); }
+}
+
+function toggleModel(i) {
+  const el = document.getElementById('pmodel'+i);
+  el.classList.toggle('show');
+  predModelVisible[i] = el.classList.contains('show');
+  const btn = el.previousElementSibling.previousElementSibling.children[1];
+}
+
+function clearAns(i) {
+  document.getElementById('pans'+i).value='';
+  document.getElementById('pfb'+i).className='pred-feedback-box';
+  document.getElementById('pmodel'+i).classList.remove('show');
+  delete predAnswers[i];
+  updatePredSummary();
+}
+
+function cekJawaban(i) {
+  const ans = document.getElementById('pans'+i).value.trim().toLowerCase();
+  const soal = prediksiSoal[i];
+  const fb = document.getElementById('pfb'+i);
+
+  if(ans.length < 30){
+    fb.className='pred-feedback-box show low';
+    fb.innerHTML='⚠️ Jawaban terlalu pendek. Coba tulis lebih lengkap dulu ya bang! Minimal jelaskan poin-poin utamanya.';
+    return;
+  }
+
+  // Check keyword matches
+  const matched = soal.keywords.filter(k => ans.includes(k.toLowerCase()));
+  const pct = Math.round((matched.length / soal.keywords.length) * 100);
+  const wordCount = ans.split(/\s+/).length;
+
+  predAnswers[i] = pct;
+  updatePredSummary();
+
+  let level, emoji, msg, barColor;
+  if(pct >= 60){ level='good'; emoji='🔥'; barColor=window.getComputedStyle(document.documentElement).getPropertyValue('--green').trim()||'#16A34A'; }
+  else if(pct >= 30){ level='medium'; emoji='👍'; barColor='#CA8A04'; }
+  else { level='low'; emoji='📚'; barColor='#DC2626'; }
+
+  const missingKw = soal.keywords.filter(k=>!ans.includes(k.toLowerCase())).slice(0,4);
+
+  fb.className=`pred-feedback-box show ${level}`;
+  fb.innerHTML=`
+    <div class="pred-score-row">
+      <div class="pred-score-label" style="color:${barColor}">${emoji} Kelengkapan Jawaban</div>
+      <div class="pred-score-bar"><div class="pred-score-fill" style="width:0%;background:${barColor}" id="pbar${i}"></div></div>
+      <div class="pred-score-val" style="color:${barColor}">${pct}%</div>
+    </div>
+    <div style="font-size:.8rem;margin-bottom:6px">
+      ${pct>=60?'<b>Bagus!</b> Jawaban kamu sudah mencakup poin-poin penting.':pct>=30?'<b>Cukup!</b> Tapi masih perlu dilengkapi.':'<b>Kurang lengkap.</b> Perlu banyak poin yang belum tercover.'}
+      <span style="color:var(--ink3)"> (${wordCount} kata, ${matched.length}/${soal.keywords.length} konsep kunci)</span>
+    </div>
+    ${missingKw.length?`<div style="font-size:.78rem;color:var(--ink3)">💡 Konsep yang belum muncul: <b>${missingKw.join(', ')}</b></div>`:''}
+    <div style="font-size:.78rem;margin-top:8px;color:var(--ink3)">Klik <b>Model Jawaban</b> untuk lihat referensi lengkap.</div>
+  `;
+  setTimeout(()=>{ const bar=document.getElementById('pbar'+i); if(bar) bar.style.width=pct+'%'; },100);
+}
+
+function updatePredSummary() {
+  const vals = Object.values(predAnswers);
+  document.getElementById('predDone').textContent = vals.length;
+  document.getElementById('predGood').textContent = vals.filter(v=>v>=60).length;
+  document.getElementById('predMed').textContent = vals.filter(v=>v>=30&&v<60).length;
+  document.getElementById('predLow').textContent = vals.filter(v=>v<30).length;
+}
+
+// INIT
+initFC();
+initPrediksi();
+</script>
+</body>
+</html>
